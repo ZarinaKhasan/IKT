@@ -1,0 +1,4010 @@
+﻿?<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИКТ-компетентность учителя в области ИИ — Образовательный ресурс</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>/* ==========================================================================
+   ИКТ + ИИ — Образовательный ресурс
+   Спокойный, строгий дизайн
+   ========================================================================== */
+
+/* --- Reset & Base --------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #1E293B;
+    background: #F1F5F9;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: #2563EB; text-decoration: none; }
+a:hover { color: #1D4ED8; text-decoration: underline; }
+
+img { max-width: 100%; }
+code {
+    background: #F1F5F9;
+    padding: 0.15em 0.4em;
+    border-radius: 4px;
+    font-size: 0.875em;
+    color: #475569;
+}
+
+/* --- Layout --------------------------------------------------------------- */
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar -------------------------------------------------------------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: #0F172A;
+    color: #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #F1F5F9;
+    letter-spacing: 0.01em;
+}
+
+.logo-subtitle {
+    font-size: 0.7rem;
+    color: #94A3B8;
+    letter-spacing: 0.02em;
+}
+
+.sidebar-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #94A3B8;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+/* --- Sidebar Progress ----------------------------------------------------- */
+.sidebar-progress {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.progress-label {
+    font-size: 0.75rem;
+    color: #94A3B8;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 0.4rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3B82F6, #60A5FA);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.75rem;
+    color: #94A3B8;
+}
+
+/* --- Sidebar Navigation --------------------------------------------------- */
+.sidebar-nav {
+    flex: 1;
+    padding: 0.5rem 0;
+    overflow-y: auto;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.6rem 1.25rem;
+    color: #94A3B8;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    border-left: 3px solid transparent;
+    font-size: 0.875rem;
+}
+
+.nav-item:hover {
+    color: #E2E8F0;
+    background: rgba(255,255,255,0.04);
+    text-decoration: none;
+}
+
+.nav-item.active {
+    color: #fff;
+    background: rgba(59, 130, 246, 0.12);
+    border-left-color: #3B82F6;
+}
+
+.nav-number {
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: inherit;
+    min-width: 52px;
+    flex-shrink: 0;
+}
+
+.nav-title {
+    color: inherit;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav-status {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.nav-status.completed {
+    width: 8px;
+    height: 8px;
+    background: #10B981;
+    border-radius: 50%;
+}
+
+.nav-status.saved {
+    width: 8px;
+    height: 8px;
+    background: #F59E0B;
+    border-radius: 50%;
+}
+
+/* --- Sidebar Footer ------------------------------------------------------- */
+.sidebar-footer {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* --- Main Content --------------------------------------------------------- */
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 2.5rem 3rem;
+    max-width: 960px;
+}
+
+/* --- Sections ------------------------------------------------------------- */
+.section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+    margin-bottom: 2rem;
+}
+
+.section-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #0F172A;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+.section-desc {
+    margin-top: 0.5rem;
+    color: #64748B;
+    font-size: 1rem;
+}
+
+.case-number {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #3B82F6;
+    background: #EFF6FF;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* --- Cards ---------------------------------------------------------------- */
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    border: 1px solid #E2E8F0;
+}
+
+.card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.card p {
+    color: #475569;
+    line-height: 1.7;
+}
+
+.case-desc {
+    border-left: 3px solid #3B82F6;
+}
+
+.work-hint {
+    font-size: 0.9rem;
+    color: #64748B;
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+/* --- Tables --------------------------------------------------------------- */
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 1rem;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid #E2E8F0;
+}
+
+.compare-table th {
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.weak-col {
+    background: #FFF7ED;
+}
+
+.strong-col {
+    background: #F0FDF4;
+}
+
+.weak-col code,
+.strong-col code {
+    background: transparent;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: inherit;
+}
+
+.compare-table th.weak-col {
+    color: #9A3412;
+}
+
+.compare-table th.strong-col {
+    color: #166534;
+}
+
+/* Analysis table */
+.analysis-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.analysis-table th,
+.analysis-table td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid #E2E8F0;
+}
+
+.analysis-table th {
+    background: #F8FAFC;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: #475569;
+}
+
+.analysis-table td:first-child {
+    font-weight: 500;
+    color: #334155;
+}
+
+.analysis-table td em {
+    color: #94A3B8;
+    font-style: italic;
+}
+
+/* Editable table styles */
+.editable-table .criteria-label {
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: #334155;
+    background: #F8FAFC;
+    vertical-align: top;
+    padding: 0.75rem 0.75rem !important;
+}
+
+.editable-table .table-input {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.6rem;
+    min-height: 50px;
+    border-radius: 6px;
+    resize: vertical;
+}
+
+.editable-table td {
+    padding: 0.35rem !important;
+    vertical-align: top;
+}
+
+.badge-filled {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #166534;
+    background: #DCFCE7;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    vertical-align: middle;
+    margin-left: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Source table */
+.source-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.source-table th {
+    background: #F8FAFC;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #475569;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 2px solid #E2E8F0;
+    text-align: left;
+}
+
+.source-table td {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+}
+
+.source-table .form-input,
+.source-table .form-select {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* --- Forms ---------------------------------------------------------------- */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.4rem;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #1E293B;
+    background: #fff;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.6;
+}
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748B' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2rem;
+}
+
+/* --- Buttons -------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: #1D4ED8;
+    color: #fff;
+    border-color: #1D4ED8;
+}
+
+.btn-primary:hover {
+    background: #1E40AF;
+    border-color: #1E40AF;
+}
+
+.btn-success {
+    background: #059669;
+    color: #fff;
+    border-color: #059669;
+}
+
+.btn-success:hover {
+    background: #047857;
+    border-color: #047857;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #475569;
+    border-color: #CBD5E1;
+}
+
+.btn-outline:hover {
+    background: #F8FAFC;
+    border-color: #94A3B8;
+}
+
+.btn-danger {
+    background: #DC2626;
+    color: #fff;
+    border-color: #DC2626;
+}
+
+.btn-danger:hover {
+    background: #B91C1C;
+}
+
+.btn-secondary {
+    background: #64748B;
+    color: #fff;
+    border-color: #64748B;
+}
+
+.btn-secondary:hover {
+    background: #475569;
+}
+
+.btn-sm {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+.btn-lg {
+    padding: 0.8rem 1.75rem;
+    font-size: 1rem;
+}
+
+/* --- Form Actions --------------------------------------------------------- */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #F1F5F9;
+}
+
+.save-status {
+    font-size: 0.8rem;
+    color: #10B981;
+    font-weight: 500;
+}
+
+.save-status.error {
+    color: #EF4444;
+}
+
+/* --- Intro Section -------------------------------------------------------- */
+.intro-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.structure-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.structure-item {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.struct-num {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3B82F6;
+    margin-bottom: 0.25rem;
+}
+
+.struct-label {
+    font-size: 0.8rem;
+    color: #64748B;
+    line-height: 1.4;
+}
+
+.instruction-list {
+    margin: 0.5rem 0 0 1.25rem;
+    color: #475569;
+}
+
+.instruction-list li {
+    margin-bottom: 0.4rem;
+    line-height: 1.6;
+}
+
+.intro-actions {
+    text-align: center;
+    margin: 1rem 0;
+}
+
+/* --- Criteria Grid -------------------------------------------------------- */
+.criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.criteria-item {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+.criteria-item h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.criteria-item .form-group {
+    margin-bottom: 0.75rem;
+}
+
+.criteria-item .form-group label {
+    font-size: 0.75rem;
+}
+
+.criteria-item .form-input,
+.criteria-item .form-textarea {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.65rem;
+}
+
+/* --- Rules ---------------------------------------------------------------- */
+.rule-item {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.rule-item .form-group {
+    margin-bottom: 0;
+}
+
+.rule-item label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* --- Completion ----------------------------------------------------------- */
+.completion-card {
+    display: none;
+    text-align: center;
+    background: linear-gradient(135deg, #F0FDF4, #ECFDF5);
+    border: 1px solid #A7F3D0;
+    padding: 2.5rem;
+}
+
+.completion-card h3 {
+    font-size: 1.25rem;
+    color: #065F46;
+    border: none;
+    padding: 0;
+    margin-bottom: 0.75rem;
+}
+
+.completion-card p {
+    color: #047857;
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.completion-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --- Modal ---------------------------------------------------------------- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 520px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.modal-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #94A3B8;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-body p {
+    color: #475569;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.modal-info {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+}
+
+.modal-info strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    color: #334155;
+}
+
+.modal-info ol {
+    margin: 0 0 0 1.25rem;
+    font-size: 0.8rem;
+    color: #475569;
+    line-height: 1.7;
+}
+
+.modal-info code {
+    font-size: 0.8rem;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #E2E8F0;
+}
+
+/* --- Responsive ----------------------------------------------------------- */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-toggle {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .structure-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 1.25rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+        padding: 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .criteria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header h1 {
+        font-size: 1.35rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .completion-actions {
+        flex-direction: column;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 480px) {
+    .structure-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .compare-table {
+        font-size: 0.75rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+        padding: 0.5rem;
+    }
+}
+
+/* --- Mobile Header --------------------------------------------------------- */
+.mobile-header {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1rem;
+    background: #0F172A;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+.mobile-header .logo {
+    gap: 0.5rem;
+}
+
+.mobile-header .logo-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+    border-radius: 8px;
+}
+
+.mobile-header .logo-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #F1F5F9;
+}
+
+.hamburger {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+}
+
+/* --- Sidebar Backdrop ------------------------------------------------------ */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 99;
+}
+
+@media (max-width: 768px) {
+    .mobile-header {
+        display: flex;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop.open {
+        display: block;
+    }
+
+    .sidebar-toggle {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .structure-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 1.25rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+        padding: 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .criteria-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header h1 {
+        font-size: 1.35rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .completion-actions {
+        flex-direction: column;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 480px) {
+    .structure-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .compare-table {
+        font-size: 0.75rem;
+    }
+
+    .compare-table th,
+    .compare-table td {
+        padding: 0.5rem;
+    }
+}
+
+/* ==========================================================================
+   AI Chat Panel
+   ========================================================================== */
+
+/* Floating Action Button */
+.ai-chat-fab {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1D4ED8, #3B82F6);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(29, 78, 216, 0.35);
+    z-index: 300;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ai-chat-fab:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 24px rgba(29, 78, 216, 0.45);
+}
+
+.ai-chat-fab.active {
+    transform: rotate(90deg);
+}
+
+/* Chat Overlay */
+.ai-chat-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.3);
+    z-index: 299;
+}
+
+.ai-chat-overlay.open {
+    display: block;
+}
+
+/* Chat Panel */
+.ai-chat-panel {
+    position: fixed;
+    bottom: 5rem;
+    right: 1.5rem;
+    width: 400px;
+    max-width: calc(100vw - 2rem);
+    height: 550px;
+    max-height: calc(100vh - 8rem);
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
+    z-index: 301;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+}
+
+.ai-chat-panel.open {
+    display: flex;
+}
+
+/* Chat Header */
+.ai-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    background: #0F172A;
+    color: #F1F5F9;
+    flex-shrink: 0;
+}
+
+.ai-chat-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.ai-chat-icon {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.ai-chat-close {
+    background: none;
+    border: none;
+    color: #94A3B8;
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+
+/* Chat Settings */
+.ai-chat-settings {
+    border-bottom: 1px solid #E2E8F0;
+    flex-shrink: 0;
+}
+
+.ai-settings-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ai-settings-toggle:hover {
+    background: #F8FAFC;
+}
+
+.ai-settings-arrow {
+    font-size: 0.6rem;
+    transition: transform 0.2s;
+}
+
+.ai-settings-arrow.open {
+    transform: rotate(180deg);
+}
+
+.ai-settings-body {
+    display: none;
+    padding: 0 1.25rem 0.75rem;
+}
+
+.ai-settings-body.open {
+    display: block;
+}
+
+.ai-settings-body .form-group {
+    margin-bottom: 0.6rem;
+}
+
+.ai-settings-body .form-group label {
+    font-size: 0.7rem;
+}
+
+.ai-settings-body .form-input,
+.ai-settings-body .form-select {
+    font-size: 0.8rem;
+    padding: 0.45rem 0.65rem;
+}
+
+/* Chat Messages */
+.ai-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: #F8FAFC;
+}
+
+.ai-message {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+}
+
+.ai-message.ai-message-user {
+    align-self: flex-end;
+}
+
+.ai-message.ai-message-assistant {
+    align-self: flex-start;
+}
+
+.ai-message.ai-message-system {
+    align-self: center;
+    max-width: 100%;
+}
+
+.ai-message-content {
+    padding: 0.65rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.ai-message-user .ai-message-content {
+    background: #1D4ED8;
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.ai-message-assistant .ai-message-content {
+    background: #fff;
+    color: #1E293B;
+    border: 1px solid #E2E8F0;
+    border-bottom-left-radius: 4px;
+}
+
+.ai-message-system .ai-message-content {
+    background: #EFF6FF;
+    color: #1E40AF;
+    border: 1px solid #DBEAFE;
+    font-size: 0.8rem;
+    border-radius: 10px;
+}
+
+.ai-message-actions {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    padding: 0 0.25rem;
+}
+
+.ai-message-action-btn {
+    background: none;
+    border: none;
+    font-size: 0.7rem;
+    color: #94A3B8;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.ai-message-action-btn:hover {
+    color: #3B82F6;
+    background: #EFF6FF;
+}
+
+.ai-message-loading .ai-message-content {
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    font-style: italic;
+}
+
+/* Chat Input */
+.ai-chat-input-area {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid #E2E8F0;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.ai-input-wrap {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.ai-chat-input {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: #1E293B;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+    min-height: 40px;
+    max-height: 120px;
+}
+
+.ai-chat-input:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.ai-send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #1D4ED8;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+}
+
+.ai-send-btn:hover {
+    background: #1E40AF;
+}
+
+.ai-send-btn:disabled {
+    background: #94A3B8;
+    cursor: not-allowed;
+}
+
+/* Quick prompts bar */
+.ai-quick-prompts {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 1.25rem;
+    border-bottom: 1px solid #E2E8F0;
+    background: #FAFBFC;
+    flex-shrink: 0;
+}
+
+.ai-quick-btn {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 12px;
+    border: 1px solid #CBD5E1;
+    background: #fff;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.ai-quick-btn:hover {
+    border-color: #3B82F6;
+    color: #1D4ED8;
+    background: #EFF6FF;
+}
+
+.ai-quick-btn.weak {
+    border-color: #FDBA74;
+    color: #9A3412;
+    background: #FFF7ED;
+}
+
+.ai-quick-btn.weak:hover {
+    background: #FFEDD5;
+}
+
+.ai-quick-btn.strong {
+    border-color: #86EFAC;
+    color: #166534;
+    background: #F0FDF4;
+}
+
+.ai-quick-btn.strong:hover {
+    background: #DCFCE7;
+}
+
+/* Ollama info */
+.ai-ollama-info {
+    background: #F0FDF4;
+    border: 1px solid #86EFAC;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.78rem;
+    color: #065F46;
+    line-height: 1.6;
+}
+
+.ai-ollama-info strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.82rem;
+}
+
+.ai-ollama-info ol {
+    margin: 0.25rem 0 0 1.1rem;
+    padding: 0;
+}
+
+.ai-ollama-info li {
+    margin-bottom: 0.2rem;
+}
+
+.ai-ollama-info code {
+    font-size: 0.75rem;
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.api-key-required {
+    font-weight: 400;
+    font-size: 0.7rem;
+    color: #EF4444;
+}
+
+/* Chat responsive */
+@media (max-width: 480px) {
+    .ai-chat-panel {
+        bottom: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 80vh;
+        max-height: 80vh;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .ai-chat-fab {
+        bottom: 1rem;
+        right: 1rem;
+        width: 48px;
+        height: 48px;
+    }
+}
+</style>
+</head>
+<body>
+    <!-- Mobile header (visible only on small screens) -->
+    <div class="mobile-header">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <div class="logo">
+            <span class="logo-icon">AI</span>
+            <span class="logo-title">ИКТ + ИИ</span>
+        </div>
+        <div style="width:32px"></div>
+    </div>
+
+    <!-- Sidebar backdrop for mobile -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+
+    <div class="app">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">AI</span>
+                    <div class="logo-text">
+                        <span class="logo-title">ИКТ + ИИ</span>
+                        <span class="logo-subtitle">Образовательный ресурс</span>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">&times;</button>
+            </div>
+
+            <div class="sidebar-progress">
+                <div class="progress-label">Общий прогресс</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overallProgress" style="width: 0%"></div>
+                </div>
+                <span class="progress-text" id="progressText">0 / 10</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#intro" class="nav-item active" data-section="intro">
+                    <span class="nav-number">Введение</span>
+                </a>
+                <a href="#case1" class="nav-item" data-section="case1">
+                    <span class="nav-number">Кейс 1</span>
+                    <span class="nav-title">Постановка точного запроса</span>
+                    <span class="nav-status" id="status-case1"></span>
+                </a>
+                <a href="#case2" class="nav-item" data-section="case2">
+                    <span class="nav-number">Кейс 2</span>
+                    <span class="nav-title">Сравнение запросов</span>
+                    <span class="nav-status" id="status-case2"></span>
+                </a>
+                <a href="#case3" class="nav-item" data-section="case3">
+                    <span class="nav-number">Кейс 3</span>
+                    <span class="nav-title">Критический анализ ответа</span>
+                    <span class="nav-status" id="status-case3"></span>
+                </a>
+                <a href="#case4" class="nav-item" data-section="case4">
+                    <span class="nav-number">Кейс 4</span>
+                    <span class="nav-title">Проверка достоверности</span>
+                    <span class="nav-status" id="status-case4"></span>
+                </a>
+                <a href="#case5" class="nav-item" data-section="case5">
+                    <span class="nav-number">Кейс 5</span>
+                    <span class="nav-title">Проверка источников</span>
+                    <span class="nav-status" id="status-case5"></span>
+                </a>
+                <a href="#case6" class="nav-item" data-section="case6">
+                    <span class="nav-number">Кейс 6</span>
+                    <span class="nav-title">Адаптация текста</span>
+                    <span class="nav-status" id="status-case6"></span>
+                </a>
+                <a href="#case7" class="nav-item" data-section="case7">
+                    <span class="nav-number">Кейс 7</span>
+                    <span class="nav-title">Текст в учебное задание</span>
+                    <span class="nav-status" id="status-case7"></span>
+                </a>
+                <a href="#case8" class="nav-item" data-section="case8">
+                    <span class="nav-number">Кейс 8</span>
+                    <span class="nav-title">Фрагмент урока</span>
+                    <span class="nav-status" id="status-case8"></span>
+                </a>
+                <a href="#case9" class="nav-item" data-section="case9">
+                    <span class="nav-number">Кейс 9</span>
+                    <span class="nav-title">Критерии оценивания</span>
+                    <span class="nav-status" id="status-case9"></span>
+                </a>
+                <a href="#case10" class="nav-item" data-section="case10">
+                    <span class="nav-number">Кейс 10</span>
+                    <span class="nav-title">Рефлексия и правила</span>
+                    <span class="nav-status" id="status-case10"></span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-primary btn-sm" onclick="downloadPDF()" style="margin-bottom:0.4rem;width:100%">
+                    &#8595; Скачать PDF
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="downloadAllData()" style="width:100%">
+                    &#8595; JSON
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Introduction Section -->
+            <section class="section active" id="section-intro">
+                <div class="section-header">
+                    <h1>Формирование ИКТ-компетентности учителя<br>в области искусственного интеллекта</h1>
+                    <p class="section-desc">Система практико-ориентированных кейсов для профессионального развития педагогов</p>
+                </div>
+
+                <div class="intro-content">
+                    <div class="intro-card card">
+                        <h2>О ресурсе</h2>
+                        <p>Данный образовательный ресурс представляет собой систему из 10 последовательных кейсов, направленных на формирование ИКТ-компетентности учителя в области искусственного интеллекта. Кейсы построены так, чтобы педагог постепенно переходил от роли пользователя, который «просит ИИ сделать материал», к роли профессионала, который управляет цифровым инструментом, проверяет его результат и преобразует его в полноценный учебный продукт.</p>
+                    </div>
+
+                    <div class="intro-card card">
+                        <h2>Структура курса</h2>
+                        <div class="structure-grid">
+                            <div class="structure-item">
+                                <span class="struct-num">1–2</span>
+                                <span class="struct-label">Постановка запроса</span>
+                            </div>
+                            <div class="structure-item">
+                                <span class="struct-num">3–5</span>
+                                <span class="struct-label">Анализ и проверка</span>
+                            </div>
+                            <div class="structure-item">
+                                <span class="struct-num">6–9</span>
+                                <span class="struct-label">Методическое проектирование</span>
+                            </div>
+                            <div class="structure-item">
+                                <span class="struct-num">10</span>
+                                <span class="struct-label">Рефлексия и ответственность</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="intro-card card">
+                        <h2>Как работать с ресурсом</h2>
+                        <ol class="instruction-list">
+                            <li>Проходите кейсы <strong>последовательно</strong> — каждый следующий опирается на навыки предыдущего.</li>
+                            <li>В каждом кейсе изучайте описание, таблицу запросов, затем выполняйте задание в форме.</li>
+                            <li>Заполненные данные <strong>автоматически сохраняются</strong> в браузере.</li>
+                            <li>После завершения всех кейсов вы можете скачать свои материалы.</li>
+                        </ol>
+                    </div>
+
+                    <div class="intro-actions">
+                        <a href="#case1" class="btn btn-primary btn-lg" onclick="navigateTo('case1')">
+                            Начать с Кейса 1 &rarr;
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 1 ========== -->
+            <section class="section" id="section-case1">
+                <div class="section-header">
+                    <span class="case-number">Кейс 1</span>
+                    <h2>Постановка точного запроса к ИИ</h2>
+                    <p class="section-desc">Освоение базового действия — формулирование точного запроса к искусственному интеллекту</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>Учитель обращается к ИИ за помощью в подготовке материала к уроку, но получает общий текст, который трудно использовать без значительной переработки. Слабый результат часто связан не только с особенностями инструмента, но и с тем, что педагог недостаточно ясно сформулировал задачу.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Сделай материал для урока по теме искусственный интеллект»</code></td>
+                                <td class="strong-col"><code>«Выступи как методист по информатике. Подготовь краткий учебный материал для 8 класса по теме "Что такое искусственный интеллект и где он применяется". Учащиеся ранее не изучали эту тему. Материал должен быть рассчитан на 10 минут урока, написан простым языком, включать 3 жизненных примера, 2 вопроса для обсуждения и одно мини-задание на закрепление. Не используй сложные технические термины без объяснения»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Ваша работа</h3>
+                    <p class="work-hint">Составьте свой уточнённый запрос к ИИ по любому учебному предмету. После получения ответа проверьте его и напишите комментарий.</p>
+                    <div class="form-group">
+                        <label for="c1-subject">Учебный предмет</label>
+                        <input type="text" id="c1-subject" class="form-input" placeholder="Например: биология, история, математика...">
+                    </div>
+                    <div class="form-group">
+                        <label for="c1-weak">Слабый запрос (исходный)</label>
+                        <textarea id="c1-weak" class="form-textarea" rows="2" placeholder="Напишите, как бы вы обратились к ИИ без подготовки..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c1-refined">Уточнённый запрос (после доработки)</label>
+                        <textarea id="c1-refined" class="form-textarea" rows="4" placeholder="Укажите: предмет, класс, тему, цель, формат, ограничения..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c1-ai-response">Ответ ИИ</label>
+                        <textarea id="c1-ai-response" class="form-textarea" rows="4" placeholder="Вставьте полученный от ИИ ответ..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c1-comment">Комментарий педагога</label>
+                        <textarea id="c1-comment" class="form-textarea" rows="3" placeholder="Какие элементы запроса повлияли на качество результата? Что вы изменили?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(1)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case1"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 2 ========== -->
+            <section class="section" id="section-case2">
+                <div class="section-header">
+                    <span class="case-number">Кейс 2</span>
+                    <h2>Сравнение слабого и сильного запроса</h2>
+                    <p class="section-desc">Сравнительный анализ результата в зависимости от формулировки запроса</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>Необходимо подготовить задания по одной учебной теме, используя два разных способа обращения к ИИ. Формулировка запроса определяет не только стиль ответа, но и его методическую пригодность.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Придумай задания по теме дроби»</code></td>
+                                <td class="strong-col"><code>«Составь 5 учебных заданий по математике для 6 класса по теме "Сложение и вычитание дробей с разными знаменателями". Задания должны идти от простого к сложному: 2 задания на отработку алгоритма, 2 задания на применение в текстовой задаче и 1 задание повышенного уровня. После каждого задания укажи, какое умение оно проверяет. Ответы не давай»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>Таблица сравнения ответов <span class="badge-filled">заполняется</span></h3>
+                    <p class="work-hint">Заполните таблицу, сравнивая ответы ИИ на слабый и уточнённый запросы по каждому критерию.</p>
+                    <div class="table-responsive">
+                        <table class="analysis-table editable-table" id="case2Table">
+                            <thead>
+                                <tr>
+                                    <th style="width:28%">Критерий сравнения</th>
+                                    <th style="width:36%">Ответ на слабый запрос</th>
+                                    <th style="width:36%">Ответ на уточнённый запрос</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="criteria-label">Точность соответствия теме</td>
+                                    <td><textarea class="form-textarea table-input" id="c2-cmp-weak-1" rows="2" placeholder="Оцените точность..."></textarea></td>
+                                    <td><textarea class="form-textarea table-input" id="c2-cmp-strong-1" rows="2" placeholder="Оцените точность..."></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td class="criteria-label">Наличие постепенного усложнения</td>
+                                    <td><textarea class="form-textarea table-input" id="c2-cmp-weak-2" rows="2" placeholder="Оцените..."></textarea></td>
+                                    <td><textarea class="form-textarea table-input" id="c2-cmp-strong-2" rows="2" placeholder="Оцените..."></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td class="criteria-label">Возможность использования на уроке</td>
+                                    <td><textarea class="form-textarea table-input" id="c2-cmp-weak-3" rows="2" placeholder="Оцените..."></textarea></td>
+                                    <td><textarea class="form-textarea table-input" id="c2-cmp-strong-3" rows="2" placeholder="Оцените..."></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td class="criteria-label">Связь заданий с проверяемыми умениями</td>
+                                    <td><textarea class="form-textarea table-input" id="c2-cmp-weak-4" rows="2" placeholder="Оцените..."></textarea></td>
+                                    <td><textarea class="form-textarea table-input" id="c2-cmp-strong-4" rows="2" placeholder="Оцените..."></textarea></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Ваша работа</h3>
+                    <div class="form-group">
+                        <label for="c2-weak-response">Ответ ИИ на слабый запрос</label>
+                        <textarea id="c2-weak-response" class="form-textarea" rows="3" placeholder="Вставьте ответ ИИ..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c2-strong-response">Ответ ИИ на уточнённый запрос</label>
+                        <textarea id="c2-strong-response" class="form-textarea" rows="3" placeholder="Вставьте ответ ИИ..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c2-comparison">Сравнительный анализ</label>
+                        <textarea id="c2-comparison" class="form-textarea" rows="4" placeholder="Опишите: за счёт каких параметров запроса один ответ стал более применимым, чем другой? Какие выводы вы сделали?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c2-conclusion">Вывод</label>
+                        <textarea id="c2-conclusion" class="form-textarea" rows="2" placeholder="Что определяет методическую ценность ответа?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(2)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case2"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 3 ========== -->
+            <section class="section" id="section-case3">
+                <div class="section-header">
+                    <span class="case-number">Кейс 3</span>
+                    <h2>Критический анализ ответа ИИ</h2>
+                    <p class="section-desc">Формирование критического отношения к результату, полученному с помощью ИИ</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>ИИ подготовил объяснение учебной темы, однако текст может содержать неточности, чрезмерные упрощения или методически неудачные формулировки. Задача педагога — не принять ответ как готовый материал, а проверить его с позиции предметной корректности и педагогической применимости.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Объясни фотосинтез школьникам»</code></td>
+                                <td class="strong-col"><code>«Подготовь объяснение темы "Фотосинтез" для учащихся 6 класса. Текст не длиннее 1200 знаков, без биохимических подробностей, с обязательным указанием роли света, воды, углекислого газа, хлорофилла и образования кислорода. После объяснения — 3 вопроса для проверки понимания. Избегай неточных выражений вроде "растения питаются солнцем"»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Ваша работа</h3>
+                    <p class="work-hint">Выделите в ответе ИИ три группы фрагментов и внесите исправления.</p>
+                    <div class="form-group">
+                        <label for="c3-ai-text">Ответ ИИ (исходный текст)</label>
+                        <textarea id="c3-ai-text" class="form-textarea" rows="4" placeholder="Вставьте текст..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c3-usable">Фрагменты для использования без изменений</label>
+                        <textarea id="c3-usable" class="form-textarea" rows="2" placeholder="Что можно оставить как есть?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c3-editable">Фрагменты, требующие редактирования</label>
+                        <textarea id="c3-editable" class="form-textarea" rows="2" placeholder="Что нужно изменить? Как именно?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c3-exclude">Фрагменты, которые необходимо исключить</label>
+                        <textarea id="c3-exclude" class="form-textarea" rows="2" placeholder="Что искажает научный смысл? Что не соответствует возрасту?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c3-corrected">Исправленная версия текста</label>
+                        <textarea id="c3-corrected" class="form-textarea" rows="4" placeholder="Напишите исправленный текст..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c3-justification">Обоснование правок</label>
+                        <textarea id="c3-justification" class="form-textarea" rows="3" placeholder="Почему вы внесли эти изменения? Какие ошибки были исправлены?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(3)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case3"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 4 ========== -->
+            <section class="section" id="section-case4">
+                <div class="section-header">
+                    <span class="case-number">Кейс 4</span>
+                    <h2>Проверка достоверности сгенерированного текста</h2>
+                    <p class="section-desc">Проверка фактических данных, дат, понятий и выводов в тексте, созданном ИИ</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>ИИ подготовил материал по исторической, обществоведческой или естественно-научной теме. Текст написан связно и убедительно, но может содержать неточные даты, спорные причинно-следственные связи, неподтверждённые утверждения или чрезмерно категоричные выводы.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Напиши текст о причинах Первой мировой войны»</code></td>
+                                <td class="strong-col"><code>«Составь учебный текст для 9 класса о причинах Первой мировой войны. Раздели причины на политические, экономические и военно-союзные. Не добавляй спорные утверждения без пояснения. После текста укажи, какие факты учителю необходимо дополнительно проверить по учебнику или историческому источнику»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Ваша работа</h3>
+                    <div class="form-group">
+                        <label for="c4-ai-text">Исходный текст ИИ</label>
+                        <textarea id="c4-ai-text" class="form-textarea" rows="4" placeholder="Вставьте текст..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c4-corrections">Перечень проверенных и исправленных фрагментов</label>
+                        <textarea id="c4-corrections" class="form-textarea" rows="4" placeholder="Укажите: даты, имена, понятия, причинно-следственные связи, которые были проверены. Что было подтверждено, а что изменено?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c4-corrected-text">Исправленный учебный текст</label>
+                        <textarea id="c4-corrected-text" class="form-textarea" rows="4" placeholder="Напишите итоговый проверенный текст..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c4-reflection">Размышления</label>
+                        <textarea id="c4-reflection" class="form-textarea" rows="2" placeholder="Почему важно проверять даже убедительно звучащий текст ИИ?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(4)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case4"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 5 ========== -->
+            <section class="section" id="section-case5">
+                <div class="section-header">
+                    <span class="case-number">Кейс 5</span>
+                    <h2>Проверка источников и фактических данных</h2>
+                    <p class="section-desc">Проверка существования, актуальности и применимости источников, предложенных ИИ</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>ИИ предлагает список литературы, ссылок, нормативных документов или статистических данных. Сгенерированный список может выглядеть убедительно, но содержать неполные, устаревшие или несуществующие позиции.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Дай источники про цифровую грамотность школьников»</code></td>
+                                <td class="strong-col"><code>«Подбери направления поиска источников по теме "цифровая грамотность школьников". Не выдумывай библиографические описания. Раздели на три группы: нормативные документы, научные статьи, методические материалы. Для каждой группы укажи, где педагог может проверить актуальность источника»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h3>Таблица проверки источников</h3>
+                    <div class="table-responsive">
+                        <table class="source-table" id="sourceTable">
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>Название источника</th>
+                                    <th>Место проверки</th>
+                                    <th>Статус</th>
+                                    <th>Решение об использовании</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="sourceTableBody">
+                                <tr class="source-row">
+                                    <td>1</td>
+                                    <td><input type="text" class="form-input" id="c5-source-1-name" placeholder="Название"></td>
+                                    <td><input type="text" class="form-input" id="c5-source-1-check" placeholder="Где проверяли?"></td>
+                                    <td>
+                                        <select class="form-select" id="c5-source-1-status">
+                                            <option value="">Выберите...</option>
+                                            <option value="confirmed">Подтверждён</option>
+                                            <option value="not-found">Не найден</option>
+                                            <option value="outdated">Устарел</option>
+                                            <option value="not-relevant">Не соответствует теме</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="form-select" id="c5-source-1-decision">
+                                            <option value="">Выберите...</option>
+                                            <option value="use">Использовать</option>
+                                            <option value="exclude">Исключить</option>
+                                            <option value="check">Требует доп. проверки</option>
+                                        </select>
+                                    </td>
+                                    <td><button class="btn btn-sm btn-danger" onclick="removeSourceRow(this)">✕</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button class="btn btn-outline btn-sm" onclick="addSourceRow()">+ Добавить источник</button>
+                    </div>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Выводы</h3>
+                    <div class="form-group">
+                        <label for="c5-reflection">Обоснование решений</label>
+                        <textarea id="c5-reflection" class="form-textarea" rows="3" placeholder="Почему конкретные источники можно или нельзя использовать? Какой опыт вы получили?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(5)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case5"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 6 ========== -->
+            <section class="section" id="section-case6">
+                <div class="section-header">
+                    <span class="case-number">Кейс 6</span>
+                    <h2>Адаптация текста под возраст и образовательную ситуацию</h2>
+                    <p class="section-desc">Переработка материала с учётом возраста, уровня подготовки и цели урока</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>Сгенерированный текст в целом верен по содержанию, но не подходит конкретному классу: он может быть слишком сложным, перегруженным терминами, сухим или, наоборот, чрезмерно упрощённым. Задача педагога — не просто сократить текст, а переработать его под возраст, уровень подготовки и образовательную ситуацию.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Упрости текст про нейросети»</code></td>
+                                <td class="strong-col"><code>«Адаптируй текст о нейросетях для учащихся 7 класса. Сохрани основную мысль: нейросеть обучается на данных и находит закономерности. Убери технические детали, требующие высшей математики. Добавь 2 бытовых примера: рекомендации видео и распознавание лица. После текста — вопрос для обсуждения о том, почему ИИ может ошибаться»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Ваша работа</h3>
+                    <div class="form-group">
+                        <label for="c6-original">Исходный текст (созданный ИИ)</label>
+                        <textarea id="c6-original" class="form-textarea" rows="4" placeholder="Вставьте исходный текст..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c6-adapted">Адаптированная версия</label>
+                        <textarea id="c6-adapted" class="form-textarea" rows="4" placeholder="Напишите адаптированный текст..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c6-changes">Что было изменено и почему</label>
+                        <textarea id="c6-changes" class="form-textarea" rows="3" placeholder="Какие изменения внесены? Сохранилась ли основная мысль? Не появились ли искажения?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c6-reflection">Размышления</label>
+                        <textarea id="c6-reflection" class="form-textarea" rows="2" placeholder="Чем адаптация отличается от простого упрощения?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(6)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case6"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 7 ========== -->
+            <section class="section" id="section-case7">
+                <div class="section-header">
+                    <span class="case-number">Кейс 7</span>
+                    <h2>Преобразование информационного текста в учебное задание</h2>
+                    <p class="section-desc">Переход от информационного материала к организации учебной деятельности</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>Сам по себе текст, созданный ИИ, ещё не обеспечивает активного обучения. Чтобы материал стал частью урока, ученик должен выполнить с ним определённое действие: понять, сравнить, применить, объяснить, найти ошибку или сформулировать вывод.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Сделай задания к тексту»</code></td>
+                                <td class="strong-col"><code>«На основе текста о безопасном использовании ИИ составь 4 задания для 8 класса: одно на понимание содержания, одно на поиск ошибки в ситуации, одно на применение правила в учебной задаче и один вопрос для обсуждения. Задания должны требовать не пересказа, а осмысленного применения информации»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Ваша работа</h3>
+                    <div class="form-group">
+                        <label for="c7-source-text">Исходный текст (на основе которого создаются задания)</label>
+                        <textarea id="c7-source-text" class="form-textarea" rows="3" placeholder="Вставьте текст..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c7-task1">Задание 1 (на понимание содержания)</label>
+                        <textarea id="c7-task1" class="form-textarea" rows="2" placeholder="Формулировка задания + проверяемое умение"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c7-task2">Задание 2 (на поиск ошибки / анализ)</label>
+                        <textarea id="c7-task2" class="form-textarea" rows="2" placeholder="Формулировка задания + проверяемое умение"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c7-task3">Задание 3 (на применение в новой ситуации)</label>
+                        <textarea id="c7-task3" class="form-textarea" rows="2" placeholder="Формулировка задания + проверяемое умение"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c7-task4">Задание 4 (вопрос для обсуждения / аргументация)</label>
+                        <textarea id="c7-task4" class="form-textarea" rows="2" placeholder="Формулировка задания + проверяемое умение"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c7-reflection">Размышления</label>
+                        <textarea id="c7-reflection" class="form-textarea" rows="2" placeholder="Как отличить задание на пересказ от задания, организующего познавательную активность?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(7)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case7"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 8 ========== -->
+            <section class="section" id="section-case8">
+                <div class="section-header">
+                    <span class="case-number">Кейс 8</span>
+                    <h2>Разработка фрагмента урока</h2>
+                    <p class="section-desc">Проектирование части урока с использованием ИИ: цель, этап, действия, результат</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>Необходимо использовать ИИ для подготовки части урока с понятной структурой: определить цель, этап занятия, действия учителя и обучающихся, ожидаемый результат и способ обратной связи.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Сделай фрагмент урока про ИИ»</code></td>
+                                <td class="strong-col"><code>«Разработай фрагмент урока информатики для 8 класса на 15 минут по теме "Как ИИ помогает человеку и почему он может ошибаться". Укажи цель фрагмента, этап урока, действия учителя, действия обучающихся, один пример для обсуждения, одно мини-задание и способ быстрой обратной связи. Не предлагай готовый урок на 45 минут»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Ваша работа</h3>
+                    <div class="form-group">
+                        <label for="c8-subject">Предмет, класс, тема</label>
+                        <input type="text" id="c8-subject" class="form-input" placeholder="Например: информатика, 8 класс, «Как ИИ помогает человеку»">
+                    </div>
+                    <div class="form-group">
+                        <label for="c8-goal">Цель фрагмента урока</label>
+                        <textarea id="c8-goal" class="form-textarea" rows="2" placeholder="Что должны понять/уметь делать обучающиеся после этого фрагмента?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c8-stage">Этап урока</label>
+                        <input type="text" id="c8-stage" class="form-input" placeholder="Например: объяснение нового материала, закрепление, рефлексия...">
+                    </div>
+                    <div class="form-group">
+                        <label for="c8-teacher-actions">Действия учителя</label>
+                        <textarea id="c8-teacher-actions" class="form-textarea" rows="2" placeholder="Что делает учитель?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c8-student-actions">Действия обучающихся</label>
+                        <textarea id="c8-student-actions" class="form-textarea" rows="2" placeholder="Что делают ученики?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c8-task">Учебное задание</label>
+                        <textarea id="c8-task" class="form-textarea" rows="2" placeholder="Какое задание выполняют ученики?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c8-feedback">Способ обратной связи</label>
+                        <textarea id="c8-feedback" class="form-textarea" rows="2" placeholder="Как учитель поймёт, что цель достигнута?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="c8-reflection">Размышления</label>
+                        <textarea id="c8-reflection" class="form-textarea" rows="2" placeholder="Чем отличается набор активностей от педагогически выстроенного фрагмента урока?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(8)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case8"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 9 ========== -->
+            <section class="section" id="section-case9">
+                <div class="section-header">
+                    <span class="case-number">Кейс 9</span>
+                    <h2>Разработка критериев оценивания и чек-листа</h2>
+                    <p class="section-desc">Создание понятных, измеримых критериев оценивания с помощью ИИ</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>После выполнения задания обучающимися учителю необходимо подготовить критерии, по которым можно оценить результат. ИИ может предложить основу чек-листа, однако педагог должен проверить, являются ли критерии понятными, измеримыми и связанными с учебной целью.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Сделай критерии оценивания презентации»</code></td>
+                                <td class="strong-col"><code>«Разработай чек-лист для оценки ученической презентации в 7 классе по теме "Безопасное поведение в интернете". Нужно 5 критериев, каждый понятен ученику. Избегай формулировок вроде "хорошее оформление". Для каждого критерия укажи, как понять, что он выполнен. Максимальный балл — 10»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Ваша работа</h3>
+                    <div class="form-group">
+                        <label for="c9-task-desc">Какое задание оценивается?</label>
+                        <input type="text" id="c9-task-desc" class="form-input" placeholder="Опишите задание, для которого создаются критерии">
+                    </div>
+                    <div class="form-group">
+                        <label for="c9-max-score">Максимальный балл</label>
+                        <input type="number" id="c9-max-score" class="form-input" value="10" min="1" max="100" style="max-width:120px">
+                    </div>
+
+                    <div class="criteria-grid" id="criteriaGrid">
+                        <div class="criteria-item">
+                            <h4>Критерий 1</h4>
+                            <div class="form-group">
+                                <label>Название критерия</label>
+                                <input type="text" class="form-input" id="c9-criterion-1-name" placeholder="Например: Соответствие содержания теме">
+                            </div>
+                            <div class="form-group">
+                                <label>Как понять, что критерий выполнен?</label>
+                                <textarea class="form-textarea" id="c9-criterion-1-desc" rows="2" placeholder="Опишите наблюдаемый результат..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Макс. балл за критерий</label>
+                                <input type="number" class="form-input" id="c9-criterion-1-score" value="2" min="1" max="20" style="max-width:100px">
+                            </div>
+                        </div>
+                        <div class="criteria-item">
+                            <h4>Критерий 2</h4>
+                            <div class="form-group">
+                                <label>Название критерия</label>
+                                <input type="text" class="form-input" id="c9-criterion-2-name" placeholder="Например: Логичность структуры">
+                            </div>
+                            <div class="form-group">
+                                <label>Как понять, что критерий выполнен?</label>
+                                <textarea class="form-textarea" id="c9-criterion-2-desc" rows="2" placeholder="Опишите наблюдаемый результат..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Макс. балл за критерий</label>
+                                <input type="number" class="form-input" id="c9-criterion-2-score" value="2" min="1" max="20" style="max-width:100px">
+                            </div>
+                        </div>
+                        <div class="criteria-item">
+                            <h4>Критерий 3</h4>
+                            <div class="form-group">
+                                <label>Название критерия</label>
+                                <input type="text" class="form-input" id="c9-criterion-3-name" placeholder="Например: Достоверность информации">
+                            </div>
+                            <div class="form-group">
+                                <label>Как понять, что критерий выполнен?</label>
+                                <textarea class="form-textarea" id="c9-criterion-3-desc" rows="2" placeholder="Опишите наблюдаемый результат..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Макс. балл за критерий</label>
+                                <input type="number" class="form-input" id="c9-criterion-3-score" value="2" min="1" max="20" style="max-width:100px">
+                            </div>
+                        </div>
+                        <div class="criteria-item">
+                            <h4>Критерий 4</h4>
+                            <div class="form-group">
+                                <label>Название критерия</label>
+                                <input type="text" class="form-input" id="c9-criterion-4-name" placeholder="Например: Оформление и наглядность">
+                            </div>
+                            <div class="form-group">
+                                <label>Как понять, что критерий выполнен?</label>
+                                <textarea class="form-textarea" id="c9-criterion-4-desc" rows="2" placeholder="Опишите наблюдаемый результат..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Макс. балл за критерий</label>
+                                <input type="number" class="form-input" id="c9-criterion-4-score" value="2" min="1" max="20" style="max-width:100px">
+                            </div>
+                        </div>
+                        <div class="criteria-item">
+                            <h4>Критерий 5</h4>
+                            <div class="form-group">
+                                <label>Название критерия</label>
+                                <input type="text" class="form-input" id="c9-criterion-5-name" placeholder="Например: Самостоятельность выполнения">
+                            </div>
+                            <div class="form-group">
+                                <label>Как понять, что критерий выполнен?</label>
+                                <textarea class="form-textarea" id="c9-criterion-5-desc" rows="2" placeholder="Опишите наблюдаемый результат..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Макс. балл за критерий</label>
+                                <input type="number" class="form-input" id="c9-criterion-5-score" value="2" min="1" max="20" style="max-width:100px">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c9-reflection">Размышления</label>
+                        <textarea id="c9-reflection" class="form-textarea" rows="2" placeholder="Почему важно, чтобы критерии были измеримыми и понятными ученику?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(9)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case9"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== CASE 10 ========== -->
+            <section class="section" id="section-case10">
+                <div class="section-header">
+                    <span class="case-number">Кейс 10</span>
+                    <h2>Рефлексия и правила ответственного использования ИИ</h2>
+                    <p class="section-desc">Осмысление границ применения искусственного интеллекта в педагогической практике</p>
+                </div>
+
+                <div class="card case-desc">
+                    <h3>Педагогическая ситуация</h3>
+                    <p>После выполнения практических заданий необходимо определить, в каких случаях ИИ действительно помогает учителю, какие действия требуют обязательной проверки, а какие не должны передаваться цифровому инструменту без профессионального контроля.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Сравнение запросов</h3>
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th class="weak-col">Слабый запрос</th>
+                                <th class="strong-col">Уточнённый запрос</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="weak-col"><code>«Напиши правила использования ИИ для учителя»</code></td>
+                                <td class="strong-col"><code>«Сформулируй 7 правил ответственного использования ИИ учителем при подготовке учебных материалов. Правила должны учитывать: проверку фактов, недопустимость бездумного копирования, возрастную адаптацию, защиту персональных данных, авторскую ответственность, прозрачность использования и необходимость методической доработки результата»</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card case-work">
+                    <h3>Ваш индивидуальный чек-лист ответственного использования ИИ</h3>
+                    <p class="work-hint">Сформулируйте конкретные правила профессионального поведения при работе с ИИ.</p>
+
+                    <div id="rulesContainer">
+                        <div class="rule-item">
+                            <div class="form-group">
+                                <label>Правило 1</label>
+                                <textarea class="form-textarea" id="c10-rule-1" rows="2" placeholder="Сформулируйте конкретное правило..."></textarea>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <div class="form-group">
+                                <label>Правило 2</label>
+                                <textarea class="form-textarea" id="c10-rule-2" rows="2" placeholder="Сформулируйте конкретное правило..."></textarea>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <div class="form-group">
+                                <label>Правило 3</label>
+                                <textarea class="form-textarea" id="c10-rule-3" rows="2" placeholder="Сформулируйте конкретное правило..."></textarea>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <div class="form-group">
+                                <label>Правило 4</label>
+                                <textarea class="form-textarea" id="c10-rule-4" rows="2" placeholder="Сформулируйте конкретное правило..."></textarea>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <div class="form-group">
+                                <label>Правило 5</label>
+                                <textarea class="form-textarea" id="c10-rule-5" rows="2" placeholder="Сформулируйте конкретное правило..."></textarea>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <div class="form-group">
+                                <label>Правило 6</label>
+                                <textarea class="form-textarea" id="c10-rule-6" rows="2" placeholder="Сформулируйте конкретное правило..."></textarea>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <div class="form-group">
+                                <label>Правило 7</label>
+                                <textarea class="form-textarea" id="c10-rule-7" rows="2" placeholder="Сформулируйте конкретное правило..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="c10-reflection">Рефлексия</label>
+                        <textarea id="c10-reflection" class="form-textarea" rows="4" placeholder="Какие изменения произошли в вашем понимании возможностей и ограничений ИИ? Что вы будете делать иначе в своей педагогической практике после прохождения этих кейсов?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveCase(10)">&#10003; Сохранить</button>
+                        <span class="save-status" id="saveStatus-case10"></span>
+                    </div>
+                </div>
+
+                <!-- Final Completion -->
+                <div class="card completion-card" id="completionCard">
+                    <h3>Поздравляем с завершением курса!</h3>
+                    <p>Вы прошли все 10 кейсов и сформировали ключевые компоненты ИКТ-компетентности в области искусственного интеллекта. Скачайте итоговые материалы и отправьте их на проверку.</p>
+                    <div class="completion-actions">
+                        <button class="btn btn-primary btn-lg" onclick="downloadPDF()">&#8595; Скачать PDF</button>
+                        <button class="btn btn-outline btn-lg" onclick="downloadAllData()">&#8595; JSON</button>
+                        <button class="btn btn-outline btn-lg" onclick="showEmailModal()">&#9993; Отправить на почту</button>
+                        <button class="btn btn-secondary btn-lg" onclick="resetAll()">&#8634; Начать заново</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Email Modal -->
+    <div class="modal-overlay" id="emailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Отправка материалов</h3>
+                <button class="modal-close" onclick="closeEmailModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Настройте отправку ваших материалов на электронную почту. Вы можете использовать сервис <strong>Formspree</strong> (бесплатно до 50 отправок/месяц).</p>
+                <div class="form-group">
+                    <label for="emailEndpoint">URL для отправки (Formspree endpoint)</label>
+                    <input type="text" id="emailEndpoint" class="form-input" placeholder="https://formspree.io/f/ваш_код" value="">
+                </div>
+                <div class="form-group">
+                    <label for="teacherEmail">Ваш Email (куда отправить)</label>
+                    <input type="email" id="teacherEmail" class="form-input" value="khasanshinaz02@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label for="teacherName">Ваше имя (ФИО)</label>
+                    <input type="text" id="teacherName" class="form-input" placeholder="Иванов Иван Иванович">
+                </div>
+                <div class="modal-info">
+                    <strong>Как настроить Formspree:</strong>
+                    <ol>
+                        <li>Перейдите на <a href="https://formspree.io" target="_blank">formspree.io</a></li>
+                        <li>Зарегистрируйтесь и создайте новую форму</li>
+                        <li>Укажите email для получения данных: <strong>khasanshinaz02@gmail.com</strong></li>
+                        <li>Скопируйте endpoint вида <code>https://formspree.io/f/xxxxxx</code></li>
+                        <li>Вставьте его в поле выше и нажмите "Отправить"</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeEmailModal()">Отмена</button>
+                <button class="btn btn-primary" onclick="sendByEmail()">Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Panel -->
+    <div class="ai-chat-overlay" id="aiChatOverlay" onclick="closeAiChat()"></div>
+    <div class="ai-chat-panel" id="aiChatPanel">
+        <div class="ai-chat-header">
+            <div class="ai-chat-title">
+                <span class="ai-chat-icon">AI</span>
+                <span>AI-ассистент</span>
+            </div>
+            <button class="ai-chat-close" onclick="closeAiChat()">&times;</button>
+        </div>
+
+        <div class="ai-chat-settings" id="aiChatSettings">
+            <div class="ai-settings-toggle" onclick="toggleChatSettings()">
+                <span>Настройки API</span>
+                <span class="ai-settings-arrow" id="settingsArrow">&#9660;</span>
+            </div>
+            <div class="ai-settings-body" id="settingsBody">
+                <div class="form-group">
+                    <label>Провайдер</label>
+                    <select class="form-select" id="aiProvider" onchange="onProviderChange()">
+                        <option value="ollama">Ollama (локальный, бесплатный)</option>
+                        <option value="deepseek">DeepSeek API</option>
+                        <option value="groq">Groq API (бесплатный)</option>
+                    </select>
+                </div>
+                <div class="form-group" id="apiKeyGroup">
+                    <label>API-ключ <span class="api-key-required" id="apiKeyRequired">(требуется)</span></label>
+                    <input type="password" class="form-input" id="aiApiKey" placeholder="sk-..." onchange="saveAiSettings()">
+                </div>
+                <div class="form-group">
+                    <label>Модель</label>
+                    <input type="text" class="form-input" id="aiModel" value="llama3.2:3b" onchange="saveAiSettings()">
+                </div>
+                <div class="form-group">
+                    <label>Температура</label>
+                    <input type="number" class="form-input" id="aiTemperature" value="0.7" min="0" max="2" step="0.1" onchange="saveAiSettings()" style="max-width:100px">
+                </div>
+                <div class="ai-ollama-info" id="ollamaInfo">
+                    <strong>Ollama — бесплатно, без VPN, без API-ключа</strong>
+                    <ol>
+                        <li>Скачайте Ollama с <a href="https://ollama.ai" target="_blank">ollama.ai</a> и установите</li>
+                        <li>Запустите терминал и выполните: <code>ollama pull llama3.2:3b</code></li>
+                        <li>Дождитесь загрузки модели (1 раз, ~2 ГБ)</li>
+                        <li>Оставьте терминал открытым — Ollama работает в фоне</li>
+                        <li>Готово! Можно отправлять запросы</li>
+                    </ol>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="saveAiSettings(); showChatMessage('system', 'Настройки сохранены')">Сохранить настройки</button>
+            </div>
+        </div>
+
+        <div class="ai-chat-messages" id="aiChatMessages">
+            <div class="ai-message ai-message-system">
+                <div class="ai-message-content">
+                    Добро пожаловать! Я AI-ассистент для работы с кейсами.
+                    Напишите запрос или используйте кнопки быстрых запросов сверху.
+                    <br><br>
+                    <strong>Бесплатный способ — Ollama (без VPN, без API-ключа):</strong>
+                    <ol style="margin:0.25rem 0 0 1.25rem;font-size:0.8rem">
+                        <li>Скачайте Ollama: <a href="https://ollama.ai" target="_blank" style="color:#1D4ED8">ollama.ai</a></li>
+                        <li>Установите и запустите терминал</li>
+                        <li>Выполните: <code style="font-size:0.75rem">ollama pull llama3.2:3b</code></li>
+                        <li>Готово! Можно отправлять запросы</li>
+                    </ol>
+                    <br>
+                    Или укажите API-ключ DeepSeek/Groq в настройках &#9881;
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-chat-input-area">
+            <div class="ai-input-wrap">
+                <textarea class="ai-chat-input" id="aiChatInput" rows="2" placeholder="Введите запрос для AI..." onkeydown="onChatKeydown(event)"></textarea>
+                <button class="ai-send-btn" onclick="sendToAi()" id="aiSendBtn" title="Отправить">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <button class="ai-chat-fab" id="aiChatFab" onclick="toggleAiChat()" title="AI-ассистент">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+
+    <script>/* ==========================================================================
+   ИКТ + ИИ — Образовательный ресурс
+   JavaScript — навигация, сохранение, отправка
+   ========================================================================== */
+
+// --- State -----------------------------------------------------------------
+const CASE_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+// Fields for each case (used for save/load)
+const CASE_FIELDS = {
+    1: ['subject', 'weak', 'refined', 'ai-response', 'comment'],
+    2: ['weak-response', 'strong-response', 'comparison', 'conclusion', 'cmp-weak-1', 'cmp-strong-1', 'cmp-weak-2', 'cmp-strong-2', 'cmp-weak-3', 'cmp-strong-3', 'cmp-weak-4', 'cmp-strong-4'],
+    3: ['ai-text', 'usable', 'editable', 'exclude', 'corrected', 'justification'],
+    4: ['ai-text', 'corrections', 'corrected-text', 'reflection'],
+    5: ['reflection'], // source rows handled separately
+    6: ['original', 'adapted', 'changes', 'reflection'],
+    7: ['source-text', 'task1', 'task2', 'task3', 'task4', 'reflection'],
+    8: ['subject', 'goal', 'stage', 'teacher-actions', 'student-actions', 'task', 'feedback', 'reflection'],
+    9: ['task-desc', 'max-score', 'reflection'], // criteria handled separately
+    10: ['reflection'] // rules handled separately
+};
+
+// --- Initialization ---------------------------------------------------------
+document.addEventListener('DOMContentLoaded', function () {
+    loadAllSavedData();
+    updateProgress();
+    navigateTo('intro');
+
+    // Auto-save on input change
+    document.querySelectorAll('.form-input, .form-textarea, .form-select').forEach(el => {
+        el.addEventListener('input', function () {
+            const id = this.id;
+            if (!id) return;
+            const match = id.match(/^c(\d+)-/);
+            if (match) {
+                const caseNum = parseInt(match[1]);
+                saveField(caseNum, id, this.value);
+            }
+        });
+        el.addEventListener('change', function () {
+            const id = this.id;
+            if (!id) return;
+            const match = id.match(/^c(\d+)-/);
+            if (match) {
+                const caseNum = parseInt(match[1]);
+                saveField(caseNum, id, this.value);
+            }
+        });
+    });
+
+    // Sidebar toggle for mobile
+    const toggleBtn = document.getElementById('sidebarToggle');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+            toggleSidebar();
+        });
+    }
+
+    // Close sidebar on nav click (mobile)
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function () {
+            closeSidebar();
+        });
+    });
+});
+
+// --- Navigation -------------------------------------------------------------
+function navigateTo(sectionId) {
+    // Update sections
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById('section-' + sectionId);
+    if (target) target.classList.add('active');
+
+    // Update nav items
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const navItem = document.querySelector(`.nav-item[data-section="${sectionId}"]`);
+    if (navItem) navItem.classList.add('active');
+
+    // Close sidebar on mobile
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    sidebar.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Show completion card if case 10 and all done
+    if (sectionId === 'case10') {
+        checkCompletion();
+    }
+
+    // Update AI quick prompts for current case
+    updateQuickPrompts();
+}
+
+// --- Sidebar click handlers -------------------------------------------------
+document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function (e) {
+        e.preventDefault();
+        const section = this.getAttribute('data-section');
+        if (section) navigateTo(section);
+    });
+});
+
+// --- Mobile sidebar ----------------------------------------------------------
+function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    sidebar.classList.toggle('open');
+    if (backdrop) backdrop.classList.toggle('open');
+}
+
+function closeSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    sidebar.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+}
+
+// --- Save/Load --------------------------------------------------------------
+function saveField(caseNum, fieldId, value) {
+    try {
+        const key = `case_${caseNum}_${fieldId}`;
+        localStorage.setItem(key, value);
+    } catch (e) {
+        console.warn('Save failed:', e);
+    }
+}
+
+function loadField(caseNum, fieldId) {
+    try {
+        const key = `case_${caseNum}_${fieldId}`;
+        return localStorage.getItem(key) || '';
+    } catch (e) {
+        return '';
+    }
+}
+
+function saveCase(caseNum) {
+    const fields = CASE_FIELDS[caseNum];
+    if (fields) {
+        fields.forEach(field => {
+            const el = document.getElementById(`c${caseNum}-${field}`);
+            if (el) {
+                saveField(caseNum, `c${caseNum}-${field}`, el.value);
+            }
+        });
+    }
+
+    // Save source rows for case 5
+    if (caseNum === 5) {
+        saveSourceRows();
+    }
+
+    // Save criteria for case 9
+    if (caseNum === 9) {
+        for (let i = 1; i <= 5; i++) {
+            ['name', 'desc', 'score'].forEach(f => {
+                const el = document.getElementById(`c9-criterion-${i}-${f}`);
+                if (el) saveField(9, `c9-criterion-${i}-${f}`, el.value);
+            });
+        }
+    }
+
+    // Save rules for case 10
+    if (caseNum === 10) {
+        for (let i = 1; i <= 7; i++) {
+            const el = document.getElementById(`c10-rule-${i}`);
+            if (el) saveField(10, `c10-rule-${i}`, el.value);
+        }
+    }
+
+    updateCaseStatus(caseNum);
+    updateProgress();
+    showSaveStatus(caseNum, 'Сохранено ✓');
+
+    // Check completion for case 10
+    if (caseNum === 10) {
+        checkCompletion();
+    }
+}
+
+function loadAllSavedData() {
+    CASE_IDS.forEach(caseNum => {
+        const fields = CASE_FIELDS[caseNum];
+        if (fields) {
+            fields.forEach(field => {
+                const el = document.getElementById(`c${caseNum}-${field}`);
+                if (el) {
+                    const val = loadField(caseNum, `c${caseNum}-${field}`);
+                    if (val) el.value = val;
+                }
+            });
+        }
+
+        // Load source rows for case 5
+        if (caseNum === 5) loadSourceRows();
+
+        // Load criteria for case 9
+        if (caseNum === 9) {
+            for (let i = 1; i <= 5; i++) {
+                ['name', 'desc', 'score'].forEach(f => {
+                    const el = document.getElementById(`c9-criterion-${i}-${f}`);
+                    if (el) {
+                        const val = loadField(9, `c9-criterion-${i}-${f}`);
+                        if (val) el.value = val;
+                    }
+                });
+            }
+        }
+
+        // Load rules for case 10
+        if (caseNum === 10) {
+            for (let i = 1; i <= 7; i++) {
+                const el = document.getElementById(`c10-rule-${i}`);
+                if (el) {
+                    const val = loadField(10, `c10-rule-${i}`);
+                    if (val) el.value = val;
+                }
+            }
+        }
+
+        updateCaseStatus(caseNum);
+    });
+}
+
+// --- Source rows (Case 5) ----------------------------------------------------
+function addSourceRow() {
+    const tbody = document.getElementById('sourceTableBody');
+    const rowCount = tbody.querySelectorAll('.source-row').length;
+    const newRowNum = rowCount + 1;
+
+    const tr = document.createElement('tr');
+    tr.className = 'source-row';
+    tr.innerHTML = `
+        <td>${newRowNum}</td>
+        <td><input type="text" class="form-input" id="c5-source-${newRowNum}-name" placeholder="Название"></td>
+        <td><input type="text" class="form-input" id="c5-source-${newRowNum}-check" placeholder="Где проверяли?"></td>
+        <td>
+            <select class="form-select" id="c5-source-${newRowNum}-status">
+                <option value="">Выберите...</option>
+                <option value="confirmed">Подтверждён</option>
+                <option value="not-found">Не найден</option>
+                <option value="outdated">Устарел</option>
+                <option value="not-relevant">Не соответствует теме</option>
+            </select>
+        </td>
+        <td>
+            <select class="form-select" id="c5-source-${newRowNum}-decision">
+                <option value="">Выберите...</option>
+                <option value="use">Использовать</option>
+                <option value="exclude">Исключить</option>
+                <option value="check">Требует доп. проверки</option>
+            </select>
+        </td>
+        <td><button class="btn btn-sm btn-danger" onclick="removeSourceRow(this)">✕</button></td>
+    `;
+
+    tbody.appendChild(tr);
+
+    // Add auto-save
+    tr.querySelectorAll('.form-input, .form-select').forEach(el => {
+        el.addEventListener('input', function () { saveSourceRows(); });
+        el.addEventListener('change', function () { saveSourceRows(); });
+    });
+}
+
+function removeSourceRow(btn) {
+    const tr = btn.closest('tr');
+    if (tr && document.querySelectorAll('.source-row').length > 1) {
+        tr.remove();
+        renumberSourceRows();
+        saveSourceRows();
+    } else {
+        showSaveStatus(5, 'Должна остаться хотя бы одна строка', 'error');
+    }
+}
+
+function renumberSourceRows() {
+    const rows = document.querySelectorAll('.source-row');
+    rows.forEach((row, idx) => {
+        row.cells[0].textContent = idx + 1;
+    });
+}
+
+function saveSourceRows() {
+    const rows = document.querySelectorAll('.source-row');
+    const data = [];
+    rows.forEach((row, idx) => {
+        const name = row.querySelector('input[id*="name"]')?.value || '';
+        const check = row.querySelector('input[id*="check"]')?.value || '';
+        const status = row.querySelector('select[id*="status"]')?.value || '';
+        const decision = row.querySelector('select[id*="decision"]')?.value || '';
+        data.push({ name, check, status, decision });
+    });
+    try {
+        localStorage.setItem('case_5_sources', JSON.stringify(data));
+    } catch (e) {
+        console.warn('Save sources failed:', e);
+    }
+}
+
+function loadSourceRows() {
+    try {
+        const data = JSON.parse(localStorage.getItem('case_5_sources') || '[]');
+        if (data.length === 0) return;
+
+        // Clear existing rows
+        const tbody = document.getElementById('sourceTableBody');
+        tbody.innerHTML = '';
+
+        data.forEach((item, idx) => {
+            const tr = document.createElement('tr');
+            tr.className = 'source-row';
+            tr.innerHTML = `
+                <td>${idx + 1}</td>
+                <td><input type="text" class="form-input" id="c5-source-${idx + 1}-name" value="${escapeHtml(item.name)}"></td>
+                <td><input type="text" class="form-input" id="c5-source-${idx + 1}-check" value="${escapeHtml(item.check)}"></td>
+                <td>
+                    <select class="form-select" id="c5-source-${idx + 1}-status">
+                        <option value="">Выберите...</option>
+                        <option value="confirmed" ${item.status === 'confirmed' ? 'selected' : ''}>Подтверждён</option>
+                        <option value="not-found" ${item.status === 'not-found' ? 'selected' : ''}>Не найден</option>
+                        <option value="outdated" ${item.status === 'outdated' ? 'selected' : ''}>Устарел</option>
+                        <option value="not-relevant" ${item.status === 'not-relevant' ? 'selected' : ''}>Не соответствует теме</option>
+                    </select>
+                </td>
+                <td>
+                    <select class="form-select" id="c5-source-${idx + 1}-decision">
+                        <option value="">Выберите...</option>
+                        <option value="use" ${item.decision === 'use' ? 'selected' : ''}>Использовать</option>
+                        <option value="exclude" ${item.decision === 'exclude' ? 'selected' : ''}>Исключить</option>
+                        <option value="check" ${item.decision === 'check' ? 'selected' : ''}>Требует доп. проверки</option>
+                    </select>
+                </td>
+                <td><button class="btn btn-sm btn-danger" onclick="removeSourceRow(this)">✕</button></td>
+            `;
+            tbody.appendChild(tr);
+
+            tr.querySelectorAll('.form-input, .form-select').forEach(el => {
+                el.addEventListener('input', function () { saveSourceRows(); });
+                el.addEventListener('change', function () { saveSourceRows(); });
+            });
+        });
+    } catch (e) {
+        console.warn('Load sources failed:', e);
+    }
+}
+
+// --- Status & Progress ------------------------------------------------------
+function updateCaseStatus(caseNum) {
+    const fields = CASE_FIELDS[caseNum];
+    let hasData = false;
+    let allFilled = true;
+
+    if (fields) {
+        fields.forEach(field => {
+            const el = document.getElementById(`c${caseNum}-${field}`);
+            if (el) {
+                if (el.value.trim()) hasData = true;
+                if (!el.value.trim() && el.hasAttribute('required')) allFilled = false;
+            }
+        });
+    }
+
+    // Also check sub-items
+    if (caseNum === 5) {
+        try {
+            const sources = JSON.parse(localStorage.getItem('case_5_sources') || '[]');
+            if (sources.length > 0 && sources.some(s => s.name)) hasData = true;
+        } catch (e) {}
+    }
+
+    if (caseNum === 9) {
+        for (let i = 1; i <= 5; i++) {
+            const name = document.getElementById(`c9-criterion-${i}-name`);
+            if (name && name.value.trim()) hasData = true;
+        }
+    }
+
+    if (caseNum === 10) {
+        for (let i = 1; i <= 7; i++) {
+            const rule = document.getElementById(`c10-rule-${i}`);
+            if (rule && rule.value.trim()) hasData = true;
+        }
+    }
+
+    const statusEl = document.getElementById(`status-case${caseNum}`);
+    if (statusEl) {
+        statusEl.className = 'nav-status';
+        if (hasData) statusEl.classList.add('saved');
+    }
+}
+
+function updateProgress() {
+    let completed = 0;
+    CASE_IDS.forEach(caseNum => {
+        const fields = CASE_FIELDS[caseNum];
+        let hasData = false;
+
+        if (fields) {
+            fields.forEach(field => {
+                const el = document.getElementById(`c${caseNum}-${field}`);
+                if (el && el.value.trim()) hasData = true;
+            });
+        }
+
+        if (caseNum === 5) {
+            try {
+                const sources = JSON.parse(localStorage.getItem('case_5_sources') || '[]');
+                if (sources.length > 0 && sources.some(s => s.name)) hasData = true;
+            } catch (e) {}
+        }
+
+        if (!hasData && caseNum === 9) {
+            for (let i = 1; i <= 5; i++) {
+                const name = document.getElementById(`c9-criterion-${i}-name`);
+                if (name && name.value.trim()) hasData = true;
+            }
+        }
+
+        if (!hasData && caseNum === 10) {
+            for (let i = 1; i <= 7; i++) {
+                const rule = document.getElementById(`c10-rule-${i}`);
+                if (rule && rule.value.trim()) hasData = true;
+            }
+        }
+
+        if (hasData) completed++;
+    });
+
+    const pct = Math.round((completed / 10) * 100);
+    const progressFill = document.getElementById('overallProgress');
+    const progressText = document.getElementById('progressText');
+    if (progressFill) progressFill.style.width = pct + '%';
+    if (progressText) progressText.textContent = `${completed} / 10`;
+}
+
+function showSaveStatus(caseNum, msg, type) {
+    const el = document.getElementById(`saveStatus-case${caseNum}`);
+    if (el) {
+        el.textContent = msg;
+        el.className = 'save-status' + (type === 'error' ? ' error' : '');
+        setTimeout(() => {
+            if (el.textContent === msg) {
+                el.textContent = '';
+                el.className = 'save-status';
+            }
+        }, 3000);
+    }
+}
+
+// --- Completion check -------------------------------------------------------
+function checkCompletion() {
+    let allDone = true;
+    for (let n = 1; n <= 10; n++) {
+        const fields = CASE_FIELDS[n];
+        let hasData = false;
+        if (fields) {
+            fields.forEach(f => {
+                const el = document.getElementById(`c${n}-${f}`);
+                if (el && el.value.trim()) hasData = true;
+            });
+        }
+        if (n === 5) {
+            try {
+                const s = JSON.parse(localStorage.getItem('case_5_sources') || '[]');
+                if (s.length > 0 && s.some(x => x.name)) hasData = true;
+            } catch (e) {}
+        }
+        if (n === 9) {
+            for (let i = 1; i <= 5; i++) {
+                const name = document.getElementById(`c9-criterion-${i}-name`);
+                if (name && name.value.trim()) hasData = true;
+            }
+        }
+        if (n === 10) {
+            for (let i = 1; i <= 7; i++) {
+                const rule = document.getElementById(`c10-rule-${i}`);
+                if (rule && rule.value.trim()) hasData = true;
+            }
+        }
+        if (!hasData) { allDone = false; break; }
+    }
+
+    const card = document.getElementById('completionCard');
+    if (card) {
+        card.style.display = allDone ? 'block' : 'none';
+    }
+}
+
+// --- Download ---------------------------------------------------------------
+function downloadAllData() {
+    const data = {};
+    const meta = {
+        generated: new Date().toISOString(),
+        resource: 'ИКТ-компетентность учителя в области ИИ — Образовательный ресурс'
+    };
+
+    CASE_IDS.forEach(caseNum => {
+        const caseData = {};
+        const fields = CASE_FIELDS[caseNum];
+        if (fields) {
+            fields.forEach(field => {
+                const el = document.getElementById(`c${caseNum}-${field}`);
+                if (el) caseData[field] = el.value;
+            });
+        }
+
+        // Source rows
+        if (caseNum === 5) {
+            try {
+                const sources = JSON.parse(localStorage.getItem('case_5_sources') || '[]');
+                caseData.sources = sources;
+            } catch (e) {
+                caseData.sources = [];
+            }
+        }
+
+        // Criteria
+        if (caseNum === 9) {
+            const criteria = [];
+            for (let i = 1; i <= 5; i++) {
+                const name = document.getElementById(`c9-criterion-${i}-name`);
+                const desc = document.getElementById(`c9-criterion-${i}-desc`);
+                const score = document.getElementById(`c9-criterion-${i}-score`);
+                criteria.push({
+                    name: name ? name.value : '',
+                    desc: desc ? desc.value : '',
+                    score: score ? score.value : ''
+                });
+            }
+            caseData.criteria = criteria;
+        }
+
+        // Rules
+        if (caseNum === 10) {
+            const rules = [];
+            for (let i = 1; i <= 7; i++) {
+                const rule = document.getElementById(`c10-rule-${i}`);
+                rules.push(rule ? rule.value : '');
+            }
+            caseData.rules = rules;
+        }
+
+        data[`case_${caseNum}`] = caseData;
+    });
+
+    const output = { meta, data };
+    const json = JSON.stringify(output, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ikt-ii-cases-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    alert('Файл скачан! Проверьте папку загрузок.');
+}
+
+// --- PDF generation (через печать браузера — без библиотек) ------------------
+function downloadPDF() {
+    const date = new Date().toLocaleDateString('ru-RU');
+    const teacherName = document.getElementById('teacherName')?.value || 'Учитель';
+
+    // Собираем данные заполненных кейсов
+    let bodyHtml = '';
+    let totalCompleted = 0;
+
+    CASE_IDS.forEach(caseNum => {
+        const titleEl = document.querySelector(`#section-case${caseNum} .section-header h2`);
+        const caseTitle = titleEl ? titleEl.textContent : `Кейс ${caseNum}`;
+        const fields = CASE_FIELDS[caseNum];
+        let hasData = false;
+        let fieldsHtml = '';
+
+        if (fields) {
+            fields.forEach(field => {
+                const el = document.getElementById(`c${caseNum}-${field}`);
+                if (el && el.value.trim()) {
+                    hasData = true;
+                    const label = el.closest('.form-group')?.querySelector('label')?.textContent || field;
+                    const value = el.value.trim();
+                    fieldsHtml += `
+                        <div class="field">
+                            <div class="field-label">${escapeHtml(label)}</div>
+                            <div class="field-value">${escapeHtml(value)}</div>
+                        </div>
+                    `;
+                }
+            });
+        }
+
+        // Кейс 2: таблица сравнения
+        if (caseNum === 2) {
+            const criteria = [
+                'Точность соответствия теме',
+                'Наличие постепенного усложнения',
+                'Возможность использования на уроке',
+                'Связь заданий с проверяемыми умениями'
+            ];
+            let cmpRows = '';
+            let cmpHasData = false;
+            criteria.forEach((label, idx) => {
+                const weak = document.getElementById(`c2-cmp-weak-${idx + 1}`);
+                const strong = document.getElementById(`c2-cmp-strong-${idx + 1}`);
+                const wVal = weak ? weak.value.trim() : '';
+                const sVal = strong ? strong.value.trim() : '';
+                if (wVal || sVal) cmpHasData = true;
+                cmpRows += `<tr><td style="font-weight:600;font-size:10px">${escapeHtml(label)}</td><td>${escapeHtml(wVal || '—')}</td><td>${escapeHtml(sVal || '—')}</td></tr>`;
+            });
+            if (cmpHasData) {
+                hasData = true;
+                fieldsHtml += `
+                    <div class="field">
+                        <div class="field-label">Таблица сравнения ответов</div>
+                        <table class="data-table">
+                            <tr><th>Критерий</th><th>Слабый запрос</th><th>Уточнённый запрос</th></tr>
+                            ${cmpRows}
+                        </table>
+                    </div>
+                `;
+            }
+        }
+
+        // Кейс 5: таблица источников
+        if (caseNum === 5) {
+            try {
+                const sources = JSON.parse(localStorage.getItem('case_5_sources') || '[]');
+                const validSources = sources.filter(s => s.name);
+                if (validSources.length > 0) {
+                    hasData = true;
+                    let rows = '';
+                    validSources.forEach(s => {
+                        rows += `<tr><td>${escapeHtml(s.name)}</td><td>${escapeHtml(s.status)}</td><td>${escapeHtml(s.decision)}</td></tr>`;
+                    });
+                    fieldsHtml += `
+                        <div class="field">
+                            <div class="field-label">Таблица проверки источников</div>
+                            <table class="data-table">
+                                <tr><th>Название</th><th>Статус</th><th>Решение</th></tr>
+                                ${rows}
+                            </table>
+                        </div>
+                    `;
+                }
+            } catch (e) {}
+        }
+
+        // Кейс 9: критерии
+        if (caseNum === 9) {
+            let criteriaHtml = '';
+            let criteriaHasData = false;
+            for (let i = 1; i <= 5; i++) {
+                const name = document.getElementById(`c9-criterion-${i}-name`);
+                const desc = document.getElementById(`c9-criterion-${i}-desc`);
+                const score = document.getElementById(`c9-criterion-${i}-score`);
+                if (name && name.value.trim()) {
+                    criteriaHasData = true;
+                    criteriaHtml += `<tr><td>${escapeHtml(name.value)}</td><td style="font-size:11px">${escapeHtml(desc ? desc.value : '')}</td><td style="text-align:center">${escapeHtml(score ? score.value : '')}</td></tr>`;
+                }
+            }
+            if (criteriaHasData) {
+                hasData = true;
+                fieldsHtml += `
+                    <div class="field">
+                        <div class="field-label">Критерии оценивания</div>
+                        <table class="data-table">
+                            <tr><th>Критерий</th><th>Описание</th><th>Балл</th></tr>
+                            ${criteriaHtml}
+                        </table>
+                    </div>
+                `;
+            }
+        }
+
+        // Кейс 10: правила
+        if (caseNum === 10) {
+            let rulesHtml = '';
+            let rulesHasData = false;
+            for (let i = 1; i <= 7; i++) {
+                const rule = document.getElementById(`c10-rule-${i}`);
+                if (rule && rule.value.trim()) {
+                    rulesHasData = true;
+                    rulesHtml += `<div class="rule-item"><strong>${i}.</strong> ${escapeHtml(rule.value.trim())}</div>`;
+                }
+            }
+            if (rulesHasData) {
+                hasData = true;
+                fieldsHtml += `
+                    <div class="field">
+                        <div class="field-label">Правила ответственного использования ИИ</div>
+                        ${rulesHtml}
+                    </div>
+                `;
+            }
+        }
+
+        if (hasData) {
+            totalCompleted++;
+            bodyHtml += `
+                <div class="case-block">
+                    <h2 class="case-title">Кейс ${caseNum}: ${escapeHtml(caseTitle)}</h2>
+                    ${fieldsHtml}
+                </div>
+            `;
+        }
+    });
+
+    if (totalCompleted === 0) {
+        alert('Нет заполненных кейсов. Сначала заполните хотя бы один кейс и сохраните его.');
+        return;
+    }
+
+    // Формируем полную HTML-страницу для печати
+    const printHtml = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Отчёт о прохождении кейсов</title>
+<style>
+    @page { margin: 15mm 10mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        color: #1E293B;
+        line-height: 1.5;
+        padding: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .header {
+        text-align: center;
+        margin-bottom: 30px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #1D4ED8;
+    }
+    .header h1 {
+        font-size: 20px;
+        color: #0F172A;
+        margin-bottom: 6px;
+    }
+    .header .sub {
+        color: #64748B;
+        font-size: 13px;
+    }
+    .header .meta {
+        color: #94A3B8;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+    .case-block {
+        margin-bottom: 20px;
+        page-break-inside: avoid;
+    }
+    .case-title {
+        font-size: 15px;
+        color: #0F172A;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #CBD5E1;
+        margin-bottom: 8px;
+    }
+    .field { margin-bottom: 10px; }
+    .field-label {
+        font-size: 10px;
+        color: #64748B;
+        font-weight: 600;
+        margin-bottom: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+    .field-value {
+        font-size: 12px;
+        color: #1E293B;
+        background: #F8FAFC;
+        padding: 6px 10px;
+        border: 1px solid #E2E8F0;
+        border-radius: 4px;
+        white-space: pre-wrap;
+        line-height: 1.5;
+    }
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        margin-top: 4px;
+    }
+    .data-table th, .data-table td {
+        padding: 5px 8px;
+        border: 1px solid #CBD5E1;
+        text-align: left;
+    }
+    .data-table th {
+        background: #F1F5F9;
+        font-weight: 600;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.2px;
+    }
+    .rule-item {
+        font-size: 12px;
+        background: #F8FAFC;
+        padding: 5px 10px;
+        border: 1px solid #E2E8F0;
+        border-radius: 4px;
+        margin-bottom: 4px;
+    }
+    .footer {
+        margin-top: 30px;
+        padding-top: 12px;
+        border-top: 1px solid #CBD5E1;
+        text-align: center;
+        color: #94A3B8;
+        font-size: 10px;
+    }
+    @media print {
+        body { padding: 0; }
+        .case-block { page-break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>Отчёт о прохождении кейсов</h1>
+        <div class="sub">ИКТ-компетентность учителя в области искусственного интеллекта</div>
+        <div class="meta">${escapeHtml(teacherName)} &nbsp;|&nbsp; ${date}</div>
+    </div>
+    ${bodyHtml}
+    <div class="footer">
+        Сгенерировано ${date} &nbsp;|&nbsp; Завершено кейсов: ${totalCompleted} / 10
+    </div>
+    <script>
+        window.onload = function() { window.print(); window.close(); };
+    <\/script>
+</body>
+</html>`;
+
+    // Открываем в новом окне и печатаем
+    const win = window.open('', '_blank');
+    if (!win) {
+        alert('Пожалуйста, разрешите всплывающие окна для этого сайта.');
+        return;
+    }
+    win.document.write(printHtml);
+    win.document.close();
+}
+
+// --- Email ------------------------------------------------------------------
+function showEmailModal() {
+    document.getElementById('emailModal').classList.add('open');
+    // Load saved endpoint
+    const saved = localStorage.getItem('email_endpoint') || '';
+    document.getElementById('emailEndpoint').value = saved;
+}
+
+function closeEmailModal() {
+    document.getElementById('emailModal').classList.remove('open');
+}
+
+function sendByEmail() {
+    const endpoint = document.getElementById('emailEndpoint').value.trim();
+    const email = document.getElementById('teacherEmail').value.trim();
+    const name = document.getElementById('teacherName').value.trim();
+
+    if (!endpoint) {
+        alert('Пожалуйста, укажите URL для отправки (Formspree endpoint).');
+        return;
+    }
+
+    if (!email) {
+        alert('Пожалуйста, укажите ваш Email.');
+        return;
+    }
+
+    // Save endpoint
+    localStorage.setItem('email_endpoint', endpoint);
+
+    // Collect all data as text
+    let text = `Отчёт о прохождении кейсов\n`;
+    text += `Имя: ${name || 'Не указано'}\n`;
+    text += `Email: ${email}\n`;
+    text += `Дата: ${new Date().toLocaleString('ru-RU')}\n`;
+    text += `\n${'='.repeat(60)}\n\n`;
+
+    CASE_IDS.forEach(caseNum => {
+        const title = document.querySelector(`#section-case${caseNum} .section-header h2`);
+        const caseTitle = title ? title.textContent : `Кейс ${caseNum}`;
+        text += `${'─'.repeat(50)}\n`;
+        text += `КЕЙС ${caseNum}: ${caseTitle}\n`;
+        text += `${'─'.repeat(50)}\n\n`;
+
+        const fields = CASE_FIELDS[caseNum];
+        if (fields) {
+            fields.forEach(field => {
+                const el = document.getElementById(`c${caseNum}-${field}`);
+                if (el && el.value.trim()) {
+                    const label = el.closest('.form-group')?.querySelector('label')?.textContent || field;
+                    text += `${label}:\n${el.value}\n\n`;
+                }
+            });
+        }
+
+        text += '\n';
+    });
+
+    // Send via Formspree
+    fetch(endpoint, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+            name: name || 'Учитель',
+            email: email,
+            subject: 'Отчёт по кейсам ИКТ + ИИ',
+            message: text,
+            report: text
+        })
+    })
+    .then(response => {
+        if (response.ok) {
+            alert('Данные успешно отправлены! Проверьте вашу почту.');
+            closeEmailModal();
+        } else {
+            alert('Ошибка отправки. Проверьте endpoint и попробуйте снова.');
+        }
+    })
+    .catch(() => {
+        alert('Ошибка соединения. Проверьте endpoint и интернет-соединение.');
+    });
+}
+
+// --- Reset ------------------------------------------------------------------
+function resetAll() {
+    if (!confirm('Вы уверены? Все ваши данные будут удалены. Это действие нельзя отменить.')) return;
+    if (!confirm('Точно хотите начать заново? Все заполненные поля очистятся.')) return;
+
+    CASE_IDS.forEach(caseNum => {
+        const fields = CASE_FIELDS[caseNum];
+        if (fields) {
+            fields.forEach(field => {
+                const el = document.getElementById(`c${caseNum}-${field}`);
+                if (el) {
+                    el.value = '';
+                    localStorage.removeItem(`case_${caseNum}_c${caseNum}-${field}`);
+                }
+            });
+        }
+    });
+
+    // Clear sources
+    localStorage.removeItem('case_5_sources');
+    const tbody = document.getElementById('sourceTableBody');
+    if (tbody) tbody.innerHTML = '';
+    addSourceRow();
+
+    // Clear criteria
+    for (let i = 1; i <= 5; i++) {
+        ['name', 'desc', 'score'].forEach(f => {
+            const el = document.getElementById(`c9-criterion-${i}-${f}`);
+            if (el) {
+                el.value = '';
+                localStorage.removeItem(`case_9_c9-criterion-${i}-${f}`);
+            }
+        });
+    }
+
+    // Clear rules
+    for (let i = 1; i <= 7; i++) {
+        const el = document.getElementById(`c10-rule-${i}`);
+        if (el) {
+            el.value = '';
+            localStorage.removeItem(`case_10_c10-rule-${i}`);
+        }
+    }
+
+    updateProgress();
+    updateCaseStatus(1);
+    updateCaseStatus(2);
+    updateCaseStatus(3);
+    updateCaseStatus(4);
+    updateCaseStatus(5);
+    updateCaseStatus(6);
+    updateCaseStatus(7);
+    updateCaseStatus(8);
+    updateCaseStatus(9);
+    updateCaseStatus(10);
+
+    document.getElementById('completionCard').style.display = 'none';
+    navigateTo('intro');
+}
+
+// --- Helpers ----------------------------------------------------------------
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+// ==========================================================================
+// AI Chat — встроенный AI-ассистент
+// ==========================================================================
+
+const AI_PROVIDERS = {
+    ollama: { endpoint: 'http://localhost:11434/v1/chat/completions', model: 'llama3.2:3b', needsKey: false, label: 'Ollama (локальный, бесплатный)' },
+    deepseek: { endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat', needsKey: true, label: 'DeepSeek API' },
+    groq: { endpoint: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile', needsKey: true, label: 'Groq API' }
+};
+
+const CASE_PROMPTS = {
+    1: {
+        weak: 'Сделай материал для урока по теме искусственный интеллект.',
+        strong: 'Выступи как методист по информатике. Подготовь краткий учебный материал для 8 класса по теме "Что такое искусственный интеллект и где он применяется". Учащиеся ранее не изучали эту тему. Материал должен быть рассчитан на 10 минут урока, написан простым языком, включать 3 жизненных примера, 2 вопроса для обсуждения и одно мини-задание на закрепление. Не используй сложные технические термины без объяснения.'
+    },
+    2: {
+        weak: 'Придумай задания по теме дроби.',
+        strong: 'Составь 5 учебных заданий по математике для 6 класса по теме "Сложение и вычитание дробей с разными знаменателями". Задания должны идти от простого к сложному: 2 задания на отработку алгоритма, 2 задания на применение в текстовой задаче и 1 задание повышенного уровня. После каждого задания укажи, какое умение оно проверяет. Ответы не давай.'
+    },
+    3: {
+        weak: 'Объясни фотосинтез школьникам.',
+        strong: 'Подготовь объяснение темы "Фотосинтез" для учащихся 6 класса. Текст не длиннее 1200 знаков, без биохимических подробностей, с обязательным указанием роли света, воды, углекислого газа, хлорофилла и образования кислорода. После объяснения — 3 вопроса для проверки понимания. Избегай неточных выражений вроде "растения питаются солнцем".'
+    },
+    4: {
+        weak: 'Напиши текст о причинах Первой мировой войны.',
+        strong: 'Составь учебный текст для 9 класса о причинах Первой мировой войны. Раздели причины на политические, экономические и военно-союзные. Не добавляй спорные утверждения без пояснения. После текста укажи, какие факты учителю необходимо дополнительно проверить по учебнику или историческому источнику.'
+    },
+    5: {
+        weak: 'Дай источники про цифровую грамотность школьников.',
+        strong: 'Подбери направления поиска источников по теме "цифровая грамотность школьников". Не выдумывай библиографические описания. Раздели на три группы: нормативные документы, научные статьи, методические материалы. Для каждой группы укажи, где педагог может проверить актуальность источника.'
+    },
+    6: {
+        weak: 'Упрости текст про нейросети.',
+        strong: 'Адаптируй текст о нейросетях для учащихся 7 класса. Сохрани основную мысль: нейросеть обучается на данных и находит закономерности. Убери технические детали, требующие высшей математики. Добавь 2 бытовых примера: рекомендации видео и распознавание лица. После текста — вопрос для обсуждения о том, почему ИИ может ошибаться.'
+    },
+    7: {
+        weak: 'Сделай задания к тексту.',
+        strong: 'На основе текста о безопасном использовании ИИ составь 4 задания для 8 класса: одно на понимание содержания, одно на поиск ошибки в ситуации, одно на применение правила в учебной задаче и один вопрос для обсуждения. Задания должны требовать не пересказа, а осмысленного применения информации.'
+    },
+    8: {
+        weak: 'Сделай фрагмент урока про ИИ.',
+        strong: 'Разработай фрагмент урока информатики для 8 класса на 15 минут по теме "Как ИИ помогает человеку и почему он может ошибаться". Укажи цель фрагмента, этап урока, действия учителя, действия обучающихся, один пример для обсуждения, одно мини-задание и способ быстрой обратной связи. Не предлагай готовый урок на 45 минут.'
+    },
+    9: {
+        weak: 'Сделай критерии оценивания презентации.',
+        strong: 'Разработай чек-лист для оценки ученической презентации в 7 классе по теме "Безопасное поведение в интернете". Нужно 5 критериев, каждый понятен ученику. Избегай формулировок вроде "хорошее оформление". Для каждого критерия укажи, как понять, что он выполнен. Максимальный балл — 10.'
+    },
+    10: {
+        weak: 'Напиши правила использования ИИ для учителя.',
+        strong: 'Сформулируй 7 правил ответственного использования ИИ учителем при подготовке учебных материалов. Правила должны учитывать: проверку фактов, недопустимость бездумного копирования, возрастную адаптацию, защиту персональных данных, авторскую ответственность, прозрачность использования и необходимость методической доработки результата.'
+    }
+};
+
+// --- Chat toggle ------------------------------------------------------------
+function toggleAiChat() {
+    const panel = document.getElementById('aiChatPanel');
+    const overlay = document.getElementById('aiChatOverlay');
+    const fab = document.getElementById('aiChatFab');
+    if (panel.classList.contains('open')) {
+        closeAiChat();
+    } else {
+        openAiChat();
+    }
+}
+
+function openAiChat() {
+    document.getElementById('aiChatPanel').classList.add('open');
+    document.getElementById('aiChatOverlay').classList.add('open');
+    document.getElementById('aiChatFab').classList.add('active');
+    loadAiSettings();
+    onProviderChange(); // update UI based on saved provider
+    loadChatHistory();
+    updateQuickPrompts();
+    scrollChatToBottom();
+}
+
+function closeAiChat() {
+    document.getElementById('aiChatPanel').classList.remove('open');
+    document.getElementById('aiChatOverlay').classList.remove('open');
+    document.getElementById('aiChatFab').classList.remove('active');
+}
+
+// --- Settings ---------------------------------------------------------------
+function toggleChatSettings() {
+    const body = document.getElementById('settingsBody');
+    const arrow = document.getElementById('settingsArrow');
+    body.classList.toggle('open');
+    arrow.classList.toggle('open');
+}
+
+function saveAiSettings() {
+    const settings = {
+        provider: document.getElementById('aiProvider').value,
+        apiKey: document.getElementById('aiApiKey').value,
+        model: document.getElementById('aiModel').value,
+        temperature: document.getElementById('aiTemperature').value
+    };
+    try {
+        localStorage.setItem('ai_chat_settings', JSON.stringify(settings));
+    } catch (e) {}
+}
+
+function loadAiSettings() {
+    try {
+        const saved = JSON.parse(localStorage.getItem('ai_chat_settings'));
+        if (saved) {
+            if (saved.provider) document.getElementById('aiProvider').value = saved.provider;
+            if (saved.apiKey) document.getElementById('aiApiKey').value = saved.apiKey;
+            if (saved.model) document.getElementById('aiModel').value = saved.model;
+            if (saved.temperature) document.getElementById('aiTemperature').value = saved.temperature;
+        }
+    } catch (e) {}
+}
+
+function onProviderChange() {
+    const provider = document.getElementById('aiProvider').value;
+    const info = AI_PROVIDERS[provider];
+    if (info) {
+        document.getElementById('aiModel').value = info.model;
+    }
+
+    // Toggle API key field and Ollama info
+    const apiKeyGroup = document.getElementById('apiKeyGroup');
+    const ollamaInfo = document.getElementById('ollamaInfo');
+    const requiredLabel = document.getElementById('apiKeyRequired');
+
+    if (provider === 'ollama') {
+        apiKeyGroup.style.display = 'none';
+        ollamaInfo.style.display = 'block';
+    } else {
+        apiKeyGroup.style.display = 'block';
+        ollamaInfo.style.display = 'none';
+        if (requiredLabel) {
+            requiredLabel.textContent = info?.needsKey ? '(требуется)' : '(необязательно)';
+        }
+    }
+
+    saveAiSettings();
+}
+
+// --- Chat history -----------------------------------------------------------
+function loadChatHistory() {
+    try {
+        const messages = JSON.parse(localStorage.getItem('ai_chat_messages') || '[]');
+        const container = document.getElementById('aiChatMessages');
+        // Keep welcome message if no history
+        if (messages.length === 0) return;
+        container.innerHTML = '';
+        messages.forEach(msg => {
+            addMessageToDOM(msg.role, msg.content, false);
+        });
+    } catch (e) {}
+}
+
+function saveChatHistory() {
+    const container = document.getElementById('aiChatMessages');
+    const messages = [];
+    container.querySelectorAll('.ai-message').forEach(el => {
+        const role = el.classList.contains('ai-message-user') ? 'user'
+                   : el.classList.contains('ai-message-assistant') ? 'assistant'
+                   : 'system';
+        const contentEl = el.querySelector('.ai-message-content');
+        const content = contentEl ? contentEl.textContent : '';
+        if (content && role !== 'system') {
+            messages.push({ role, content });
+        }
+    });
+    try {
+        localStorage.setItem('ai_chat_messages', JSON.stringify(messages));
+    } catch (e) {}
+}
+
+// --- Messages ---------------------------------------------------------------
+function showChatMessage(role, content) {
+    addMessageToDOM(role, content, true);
+    saveChatHistory();
+    scrollChatToBottom();
+}
+
+function addMessageToDOM(role, content, isNew) {
+    const container = document.getElementById('aiChatMessages');
+    const div = document.createElement('div');
+    div.className = `ai-message ai-message-${role}`;
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'ai-message-content';
+    contentDiv.textContent = content;
+    div.appendChild(contentDiv);
+
+    // Add action buttons for assistant messages
+    if (role === 'assistant' && content) {
+        const actions = document.createElement('div');
+        actions.className = 'ai-message-actions';
+        actions.innerHTML = `
+            <button class="ai-message-action-btn" onclick="copyAiResponse(this)" title="Копировать">📋</button>
+            <button class="ai-message-action-btn" onclick="insertAiResponse(this)" title="Вставить в форму">📝</button>
+        `;
+        div.appendChild(actions);
+    }
+
+    container.appendChild(div);
+}
+
+function scrollChatToBottom() {
+    const container = document.getElementById('aiChatMessages');
+    setTimeout(() => {
+        container.scrollTop = container.scrollHeight;
+    }, 50);
+}
+
+function removeLoadingMessage() {
+    const container = document.getElementById('aiChatMessages');
+    const loading = container.querySelector('.ai-message-loading');
+    if (loading) loading.remove();
+}
+
+// --- Send message to AI -----------------------------------------------------
+async function sendToAi() {
+    const input = document.getElementById('aiChatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    // Show user message
+    showChatMessage('user', text);
+    input.value = '';
+    input.style.height = 'auto';
+
+    // Show loading
+    const container = document.getElementById('aiChatMessages');
+    const loadingDiv = document.createElement('div');
+    loadingDiv.className = 'ai-message ai-message-loading';
+    loadingDiv.innerHTML = '<div class="ai-message-content">Думаю<span class="ai-loading-dots"></span></div>';
+    container.appendChild(loadingDiv);
+    scrollChatToBottom();
+
+    // Disable send button
+    document.getElementById('aiSendBtn').disabled = true;
+
+    try {
+        const settings = JSON.parse(localStorage.getItem('ai_chat_settings') || '{}');
+        const provider = settings.provider || 'deepseek';
+        const apiKey = settings.apiKey || '';
+        const model = settings.model || AI_PROVIDERS[provider].model;
+        const temperature = parseFloat(settings.temperature) || 0.7;
+
+        const providerInfo = AI_PROVIDERS[provider];
+        if (!providerInfo) {
+            removeLoadingMessage();
+            showChatMessage('assistant', '⚠️ Неизвестный провайдер. Выберите Ollama, DeepSeek или Groq.');
+            document.getElementById('aiSendBtn').disabled = false;
+            return;
+        }
+
+        // Ollama doesn't need an API key
+        if (providerInfo.needsKey !== false && !apiKey) {
+            removeLoadingMessage();
+            showChatMessage('assistant', '⚠️ Пожалуйста, введите API-ключ в настройках (значок ⚙ вверху чата).\n\nДля Ollama ключ не нужен — просто установите Ollama на компьютер.');
+            document.getElementById('aiSendBtn').disabled = false;
+            return;
+        }
+
+        // Collect previous messages for context
+        const messages = [];
+        document.querySelectorAll('#aiChatMessages .ai-message').forEach(el => {
+            if (el.classList.contains('ai-message-loading')) return;
+            const role = el.classList.contains('ai-message-user') ? 'user'
+                       : el.classList.contains('ai-message-assistant') ? 'assistant'
+                       : null;
+            if (!role) return;
+            const contentEl = el.querySelector('.ai-message-content');
+            if (contentEl) messages.push({ role, content: contentEl.textContent });
+        });
+
+        const response = await fetch(providerInfo.endpoint, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({
+                model: model,
+                messages: messages.length > 0 ? messages : [{ role: 'user', content: text }],
+                temperature: temperature,
+                max_tokens: 4096
+            })
+        });
+
+        removeLoadingMessage();
+
+        if (!response.ok) {
+            const errData = await response.text();
+            let errMsg = `Ошибка ${response.status}`;
+            try {
+                const errJson = JSON.parse(errData);
+                errMsg = errJson.error?.message || errMsg;
+            } catch (e) {}
+            showChatMessage('assistant', `❌ ${errMsg}`);
+            document.getElementById('aiSendBtn').disabled = false;
+            return;
+        }
+
+        const data = await response.json();
+        const reply = data.choices?.[0]?.message?.content || '❌ Пустой ответ от API.';
+
+        showChatMessage('assistant', reply);
+    } catch (err) {
+        removeLoadingMessage();
+        const provider = JSON.parse(localStorage.getItem('ai_chat_settings') || '{}').provider || 'ollama';
+        if (provider === 'ollama') {
+            showChatMessage('assistant', '❌ Ollama не отвечает. Убедитесь, что:\n1. Ollama установлен (скачать: ollama.ai)\n2. Запущен в терминале: ollama serve\n3. Модель загружена: ollama pull llama3.2:3b\n\nПосле установки терминал должен оставаться открытым.');
+        } else {
+            showChatMessage('assistant', `❌ Ошибка соединения: ${err.message}. Проверьте API-ключ и интернет.`);
+        }
+    }
+
+    document.getElementById('aiSendBtn').disabled = false;
+}
+
+function onChatKeydown(event) {
+    if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendToAi();
+    }
+}
+
+// --- Quick prompts ----------------------------------------------------------
+function updateQuickPrompts() {
+    // Remove existing quick prompts
+    const existing = document.querySelector('.ai-quick-prompts');
+    if (existing) existing.remove();
+
+    // Find current case
+    const activeSection = document.querySelector('.section.active');
+    if (!activeSection) return;
+    const id = activeSection.id;
+    const match = id.match(/section-case(\d+)/);
+    if (!match) return;
+    const caseNum = parseInt(match[1]);
+    const prompts = CASE_PROMPTS[caseNum];
+    if (!prompts) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'ai-quick-prompts';
+
+    const label = document.createElement('span');
+    label.style.cssText = 'font-size:0.7rem;color:#94A3B8;margin-right:0.25rem;';
+    label.textContent = 'Быстрый запрос:';
+    bar.appendChild(label);
+
+    const weakBtn = document.createElement('button');
+    weakBtn.className = 'ai-quick-btn weak';
+    weakBtn.textContent = '😐 Слабый';
+    weakBtn.title = prompts.weak;
+    weakBtn.onclick = function () { setAiInput(prompts.weak); };
+    bar.appendChild(weakBtn);
+
+    const strongBtn = document.createElement('button');
+    strongBtn.className = 'ai-quick-btn strong';
+    strongBtn.textContent = '✅ Уточнённый';
+    strongBtn.title = prompts.strong;
+    strongBtn.onclick = function () { setAiInput(prompts.strong); };
+    bar.appendChild(strongBtn);
+
+    // Insert after chat header
+    const header = document.querySelector('.ai-chat-header');
+    if (header) {
+        header.parentNode.insertBefore(bar, header.nextSibling);
+    }
+}
+
+function setAiInput(text) {
+    const input = document.getElementById('aiChatInput');
+    input.value = text;
+    input.style.height = 'auto';
+    input.style.height = input.scrollHeight + 'px';
+    input.focus();
+}
+
+// --- Copy & Insert ----------------------------------------------------------
+function copyAiResponse(btn) {
+    const content = btn.closest('.ai-message').querySelector('.ai-message-content');
+    if (!content) return;
+    const text = content.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✅';
+        setTimeout(() => { btn.textContent = '📋'; }, 1500);
+    }).catch(() => {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = '✅';
+        setTimeout(() => { btn.textContent = '📋'; }, 1500);
+    });
+}
+
+function insertAiResponse(btn) {
+    const content = btn.closest('.ai-message').querySelector('.ai-message-content');
+    if (!content) return;
+    const text = content.textContent;
+
+    // Find active case's textarea
+    const activeSection = document.querySelector('.section.active');
+    if (activeSection) {
+        const textareas = activeSection.querySelectorAll('.form-textarea');
+        if (textareas.length > 0) {
+            textareas[0].value = text;
+            textareas[0].dispatchEvent(new Event('input'));
+            btn.textContent = '✅';
+            setTimeout(() => { btn.textContent = '📝'; }, 1500);
+            return;
+        }
+    }
+
+    // Fallback: copy instead
+    copyAiResponse(btn);
+}
+
+// Auto-resize chat input
+document.addEventListener('DOMContentLoaded', function () {
+    const chatInput = document.getElementById('aiChatInput');
+    if (chatInput) {
+        chatInput.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+    }
+});
+</script>
+</body>
+</html>
+
